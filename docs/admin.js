@@ -3,6 +3,16 @@
   const REPO = "UGKC_Parish_Vancouver";
   const BRANCH = "main";
 
+  // Strictly pinned to the cathedral UGCC Google Drive folder — uploads cannot target any other folder
+  const LOCKED_DRIVE_ROOT_ID = "1euUCIgXAk5CLqlHZWeZbg9gcjw9gFAA9";
+  const LOCKED_AUDIO_FOLDER_ID = "1sGJeM-LDPpaFl2n7gcjLRGa06RxwFb5c";
+  const LOCKED_BULLETINS_FOLDER_ID = "1mB_pQp2Qiq4Tn1S0AfMahCNTVCUXICix";
+  const ALLOWED_DRIVE_FOLDERS = new Set([
+    LOCKED_DRIVE_ROOT_ID,
+    LOCKED_AUDIO_FOLDER_ID,
+    LOCKED_BULLETINS_FOLDER_ID,
+  ]);
+
   let ghToken = sessionStorage.getItem("heucc_gh_token") || "";
   let googleAccessToken = "";
 
@@ -120,15 +130,13 @@
     tokenClient.requestAccessToken({ prompt: "consent" });
   }
 
-  async function uploadFileToGoogleDrive(file) {
+  async function uploadFileToGoogleDrive(file, targetFolderId) {
     if (!file) throw new Error("Оберіть файл для завантаження");
     if (!googleAccessToken) {
-      throw new Error("Спочатку натисніть «☁ Підключити Google Диск» зверху (або вставте готове посилання з Google Диску).");
+      throw new Error("Спочатку натисніть «☁ Підключити Google Диск» зверху (або вставте готове посилання з папки UGCC на Google Диску).");
     }
-
-    const folderId = localStorage.getItem("heucc_google_folder_id") || "";
-    const metadata = { name: file.name, mimeType: file.type || "application/octet-stream" };
-    if (folderId) metadata.parents = [folderId];
+    const folderId = ALLOWED_DRIVE_FOLDERS.has(targetFolderId) ? targetFolderId : LOCKED_DRIVE_ROOT_ID;
+    const metadata = { name: file.name, mimeType: file.type || "application/octet-stream", parents: [folderId] };
 
     const form = new FormData();
     form.append("metadata", new Blob([JSON.stringify(metadata)], { type: "application/json" }));
@@ -141,16 +149,6 @@
     });
     if (!uploadRes.ok) throw new Error("Google Drive upload failed: " + (await uploadRes.text()));
     const uploaded = await uploadRes.json();
-
-    // Make file readable by anyone with the link so parishioners can play audio / open PDF
-    await fetch(`https://www.googleapis.com/drive/v3/files/${uploaded.id}/permissions`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${googleAccessToken}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ role: "reader", type: "anyone" }),
-    });
 
     return {
       id: uploaded.id,
@@ -217,10 +215,8 @@
     document.getElementById("liveVideoUrl").value = lv.liveVideoId || "";
     document.getElementById("liveTitleUk").value = lv.liveTitleUk || "";
     document.getElementById("liveTitleEn").value = lv.liveTitleEn || "";
-    document.getElementById("driveFolderUrlInput").value = lv.googleDriveFolderUrl || "https://drive.google.com";
-    document.getElementById("openDriveBtn").href = lv.googleDriveFolderUrl || "https://drive.google.com";
+    document.getElementById("openDriveBtn").href = `https://drive.google.com/drive/folders/${LOCKED_DRIVE_ROOT_ID}`;
     document.getElementById("googleClientIdInput").value = localStorage.getItem("heucc_google_client_id") || "";
-    document.getElementById("googleFolderIdInput").value = localStorage.getItem("heucc_google_folder_id") || "";
 
     const arEl = document.getElementById("adminArchiveList");
     arEl.innerHTML = "";
@@ -325,20 +321,20 @@
   document.getElementById("btnUploadAudioDrive").addEventListener("click", async () => {
     try {
       const file = document.getElementById("audioDirectFile").files?.[0];
-      showStatus("Завантаження аудіо на Google Диск...", false);
-      const res = await uploadFileToGoogleDrive(file);
+      showStatus("Завантаження аудіо в папку UGCC/audio на Google Диску...", false);
+      const res = await uploadFileToGoogleDrive(file, LOCKED_AUDIO_FOLDER_ID);
       document.getElementById("audioDriveUrl").value = res.url;
-      showStatus("Аудіофайл завантажено на Google Диск! Натисніть «Опублікувати на GitHub Pages».", false);
+      showStatus("Аудіофайл завантажено у UGCC/audio! Натисніть «Опублікувати на GitHub Pages».", false);
     } catch (err) { showStatus(err.message, true); }
   });
 
   document.getElementById("btnUploadPdfDrive").addEventListener("click", async () => {
     try {
       const file = document.getElementById("newsDirectPdf").files?.[0];
-      showStatus("Завантаження PDF на Google Диск...", false);
-      const res = await uploadFileToGoogleDrive(file);
+      showStatus("Завантаження PDF у папку UGCC/bulletins на Google Диску...", false);
+      const res = await uploadFileToGoogleDrive(file, LOCKED_BULLETINS_FOLDER_ID);
       document.getElementById("newsPdfDriveUrl").value = res.url;
-      showStatus("PDF завантажено на Google Диск! Натисніть «Опублікувати новину».", false);
+      showStatus("PDF завантажено у UGCC/bulletins! Натисніть «Опублікувати новину».", false);
     } catch (err) { showStatus(err.message, true); }
   });
 
@@ -452,16 +448,9 @@
 
   document.getElementById("driveSettingsForm").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const folderUrl = document.getElementById("driveFolderUrlInput").value.trim() || "https://drive.google.com";
     const clientId = document.getElementById("googleClientIdInput").value.trim();
-    const folderId = document.getElementById("googleFolderIdInput").value.trim();
     localStorage.setItem("heucc_google_client_id", clientId);
-    localStorage.setItem("heucc_google_folder_id", folderId);
-    try {
-      const next = { ...state.livestream.data, googleDriveFolderUrl: folderUrl };
-      await saveJsonFile("livestream", "docs/data/livestream.json", next, "cms(drive): update cathedral Google Drive folder URL");
-      renderAll();
-    } catch (err) { showStatus(err.message, true); }
+    showStatus("Google OAuth Client ID збережено у браузері. Завантаження жорстко обмежене папкою UGCC.", false);
   });
 
   if (ghToken) {

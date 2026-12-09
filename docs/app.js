@@ -132,9 +132,41 @@
     return new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff, hour, minute, 0);
   }
 
-  function downloadICS(ev) {
+  function eventDateRange(ev) {
     const start = ev.fixedIso ? new Date(ev.fixedIso) : nextWeekdayDate(ev.weekday || 0, ev.hour || 9, ev.minute || 0);
     const end = new Date(start.getTime() + 75 * 60000);
+    return { start, end };
+  }
+
+  function buildGoogleCalendarUrl(ev) {
+    const { start, end } = eventDateRange(ev);
+    const fmt = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+    const params = new URLSearchParams({
+      action: "TEMPLATE",
+      text: `${ev.uk} / ${ev.en}`,
+      dates: `${fmt(start)}/${fmt(end)}`,
+      details: `${ev.descUk}\n${ev.descEn}`,
+      location: "Holy Eucharist Ukrainian Catholic Cathedral, 501 4th Avenue, New Westminster, BC V3L 1P3",
+    });
+    return `https://calendar.google.com/calendar/render?${params.toString()}`;
+  }
+
+  function buildOutlookCalendarUrl(ev) {
+    const { start, end } = eventDateRange(ev);
+    const params = new URLSearchParams({
+      path: "/calendar/action/compose",
+      rru: "addevent",
+      subject: `${ev.uk} / ${ev.en}`,
+      startdt: start.toISOString(),
+      enddt: end.toISOString(),
+      body: `${ev.descUk} — ${ev.descEn}`,
+      location: "Holy Eucharist Ukrainian Catholic Cathedral, 501 4th Avenue, New Westminster, BC V3L 1P3",
+    });
+    return `https://outlook.live.com/calendar/0/deeplink/compose?${params.toString()}`;
+  }
+
+  function downloadICS(ev) {
+    const { start, end } = eventDateRange(ev);
     const fmt = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
     const content = [
       "BEGIN:VCALENDAR",
@@ -186,12 +218,33 @@
           <p class="muted">${lang === "uk" ? ev.descUk : ev.descEn}</p>
         </div>
       `;
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "btn btn-outline-dark";
-      btn.textContent = lang === "uk" ? "Додати в календар (.ics)" : "Add to Calendar (.ics)";
-      btn.onclick = () => downloadICS(ev);
-      card.appendChild(btn);
+      const actions = document.createElement("div");
+      actions.className = "cal-actions";
+
+      const appleBtn = document.createElement("button");
+      appleBtn.type = "button";
+      appleBtn.className = "cal-btn";
+      appleBtn.textContent = " Apple (.ics)";
+      appleBtn.onclick = () => downloadICS(ev);
+
+      const googleLink = document.createElement("a");
+      googleLink.className = "cal-btn";
+      googleLink.href = buildGoogleCalendarUrl(ev);
+      googleLink.target = "_blank";
+      googleLink.rel = "noreferrer";
+      googleLink.textContent = "Google";
+
+      const outlookLink = document.createElement("a");
+      outlookLink.className = "cal-btn";
+      outlookLink.href = buildOutlookCalendarUrl(ev);
+      outlookLink.target = "_blank";
+      outlookLink.rel = "noreferrer";
+      outlookLink.textContent = "Outlook";
+
+      actions.appendChild(appleBtn);
+      actions.appendChild(googleLink);
+      actions.appendChild(outlookLink);
+      card.appendChild(actions);
       gEl.appendChild(card);
     });
   }

@@ -43,7 +43,7 @@
       </a>
       <div class="topbar-actions">
         <a class="btn btn-outline-dark" href="./index.html">← На сайт собору</a>
-        <a class="btn btn-outline-dark" id="openDriveBtn" href="https://drive.google.com" target="_blank" rel="noreferrer">☁ Google Диск</a>
+        <a class="btn btn-outline-dark" id="openDriveBtn" href="https://drive.google.com/drive/folders/1euUCIgXAk5CLqlHZWeZbg9gcjw9gFAA9" target="_blank" rel="noreferrer">☁ Папка UGCC на Google Диску</a>
         <button type="button" id="btnLogout" class="btn btn-navy" style="display:none;">Вийти</button>
       </div>
     </div>
@@ -279,19 +279,19 @@
           </p>
 
           <form id="driveSettingsForm" class="form-grid" style="margin-top:16px;">
-            <div class="field">
-              <label>Посилання на папку Google Диску собору (зберігається в репозиторії)</label>
-              <input id="driveFolderUrlInput" placeholder="https://drive.google.com/drive/folders/..." />
+            <div class="drive-box" style="font-size:13px;">
+              <strong>🔒 Жорстко закріплена папка Google Диску (за межі цієї папки завантаження заблоковано):</strong>
+              <ul style="margin:8px 0 0 18px;padding:0;line-height:1.8;">
+                <li>Коренева папка <strong>UGCC</strong>: <a href="https://drive.google.com/drive/folders/1euUCIgXAk5CLqlHZWeZbg9gcjw9gFAA9" target="_blank" rel="noreferrer"><code>1euUCIgXAk5CLqlHZWeZbg9gcjw9gFAA9</code></a></li>
+                <li>Підпапка <strong>audio</strong> (MP3/M4A/WAV): <a href="https://drive.google.com/drive/folders/1sGJeM-LDPpaFl2n7gcjLRGa06RxwFb5c" target="_blank" rel="noreferrer"><code>1sGJeM-LDPpaFl2n7gcjLRGa06RxwFb5c</code></a></li>
+                <li>Підпапка <strong>bulletins</strong> (PDF): <a href="https://drive.google.com/drive/folders/1mB_pQp2Qiq4Tn1S0AfMahCNTVCUXICix" target="_blank" rel="noreferrer"><code>1mB_pQp2Qiq4Tn1S0AfMahCNTVCUXICix</code></a></li>
+              </ul>
             </div>
             <div class="field">
-              <label>Google OAuth Client ID (локально в браузері, для прямого аплоаду)</label>
+              <label>Google OAuth Client ID (опціонально, для прямого аплоаду з браузера зі scope <code>drive.file</code>)</label>
               <input id="googleClientIdInput" placeholder="1234567890-xxxx.apps.googleusercontent.com" />
             </div>
-            <div class="field">
-              <label>Google Drive Folder ID (локально в браузері, куди завантажувати файли)</label>
-              <input id="googleFolderIdInput" placeholder="1AbCdEfGhIjKlMnOpQrStUvWxYz" />
-            </div>
-            <button type="submit" class="btn btn-navy">Зберегти налаштування Google Диску</button>
+            <button type="submit" class="btn btn-navy">Зберегти Google OAuth Client ID</button>
           </form>
         </div>
       </div>

@@ -108,14 +108,46 @@ export default function CalendarPage() {
                 </div>
               </div>
 
-              <a
-                href={apiUrl(`/api/v1/events/${ev.id}/ics`)}
-                download
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-borderWarm bg-parchment px-4 py-2 text-xs font-semibold text-navy transition hover:border-gold hover:bg-goldMuted"
-              >
-                <CalendarPlus className="h-4 w-4 text-gold" />
-                {t("У календар (.ics)", "Add to Calendar (.ics)")}
-              </a>
+              <div className="flex shrink-0 flex-wrap gap-2">
+                <a
+                  href={apiUrl(`/api/v1/events/${ev.id}/ics`)}
+                  download
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-borderWarm bg-parchment px-3 py-2 text-xs font-semibold text-navy transition hover:border-navy hover:bg-navy hover:text-white"
+                >
+                  <CalendarPlus className="h-3.5 w-3.5 text-gold" />
+                   Apple (.ics)
+                </a>
+                <a
+                  href={`https://calendar.google.com/calendar/render?${new URLSearchParams({
+                    action: "TEMPLATE",
+                    text: `${ev.title.uk} / ${ev.title.en}`,
+                    dates: `${new Date(ev.start_time).toISOString().replace(/[-:]/g, "").split(".")[0]}Z/${new Date(ev.end_time || new Date(ev.start_time).getTime() + 75 * 60000).toISOString().replace(/[-:]/g, "").split(".")[0]}Z`,
+                    details: `${ev.description.uk}\n${ev.description.en}`,
+                    location: ev.location,
+                  }).toString()}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-center rounded-lg border border-borderWarm bg-parchment px-3 py-2 text-xs font-semibold text-navy transition hover:border-navy hover:bg-navy hover:text-white"
+                >
+                  Google
+                </a>
+                <a
+                  href={`https://outlook.live.com/calendar/0/deeplink/compose?${new URLSearchParams({
+                    path: "/calendar/action/compose",
+                    rru: "addevent",
+                    subject: `${ev.title.uk} / ${ev.title.en}`,
+                    startdt: new Date(ev.start_time).toISOString(),
+                    enddt: new Date(ev.end_time || new Date(ev.start_time).getTime() + 75 * 60000).toISOString(),
+                    body: `${ev.description.uk} — ${ev.description.en}`,
+                    location: ev.location,
+                  }).toString()}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-center rounded-lg border border-borderWarm bg-parchment px-3 py-2 text-xs font-semibold text-navy transition hover:border-navy hover:bg-navy hover:text-white"
+                >
+                  Outlook
+                </a>
+              </div>
             </article>
           );
         })}
