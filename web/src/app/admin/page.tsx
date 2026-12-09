@@ -29,10 +29,9 @@ type Tab = "audio" | "news" | "live" | "calendar" | "notifications" | "users";
 
 export default function AdminPage() {
   const { pick, t } = useI18n();
-  const [token, setToken] = useState<string | null>(null);
   const [user, setUser] = useState<AuthUser | null>(null);
-  const [loginInput, setLoginInput] = useState("admin");
-  const [password, setPassword] = useState("PokrovaAdmin2026!");
+  const [loginInput, setLoginInput] = useState("");
+  const [password, setPassword] = useState("");
   const [authError, setAuthError] = useState("");
   const [statusMsg, setStatusMsg] = useState("");
   const [tab, setTab] = useState<Tab>("audio");
@@ -49,18 +48,16 @@ export default function AdminPage() {
   const [audioFileEn, setAudioFileEn] = useState<File | null>(null);
   const [dragActive, setDragActive] = useState(false);
 
-  const authHeaders = (tok: string): HeadersInit => ({ Authorization: `Bearer ${tok}` });
+  const csrfHeaders: HeadersInit = { "X-Requested-With": "XMLHttpRequest" };
 
-  const refreshAll = async (tok: string) => {
+  const refreshAll = async () => {
     const [a, n, e, l, nt, us] = await Promise.all([
       apiFetch<AudioPrayer[]>("/api/v1/audio"),
       apiFetch<NewsPost[]>("/api/v1/news"),
       apiFetch<ParishEvent[]>("/api/v1/events"),
       apiFetch<LivestreamState>("/api/v1/livestream"),
-      apiFetch<NotificationLog[]>("/api/v1/notifications", { headers: authHeaders(tok) }).catch(
-        () => [],
-      ),
-      apiFetch<AuthUser[]>("/api/v1/auth/users", { headers: authHeaders(tok) }).catch(() => []),
+      apiFetch<NotificationLog[]>("/api/v1/notifications").catch(() => []),
+      apiFetch<AuthUser[]>("/api/v1/auth/users").catch(() => []),
     ]);
     setAudioList(a);
     setNewsList(n);
@@ -71,15 +68,14 @@ export default function AdminPage() {
   };
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("ugcc_admin_token");
-    if (!saved) return;
-    apiFetch<AuthUser>("/api/v1/auth/me", { headers: authHeaders(saved) })
+    apiFetch<AuthUser>("/api/v1/auth/me")
       .then((u) => {
-        setToken(saved);
-        setUser(u);
-        return refreshAll(saved);
+        if (u.role === "admin" || u.role === "priest") {
+          setUser(u);
+          return refreshAll();
+        }
       })
-      .catch(() => window.localStorage.removeItem("ugcc_admin_token"));
+      .catch(() => {});
   }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -95,10 +91,9 @@ export default function AdminPage() {
         setAuthError(t("Доступ до адмін-панелі лише для ролей Admin / Priest", "Admin or Priest role required"));
         return;
       }
-      window.localStorage.setItem("ugcc_admin_token", res.access_token);
-      setToken(res.access_token);
+      setPassword("");
       setUser(res.user);
-      await refreshAll(res.access_token);
+      await refreshAll();
     } catch (err) {
       setAuthError(err instanceof Error ? err.message : "Login failed");
     }
@@ -106,13 +101,12 @@ export default function AdminPage() {
 
   const handleCreateUser = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!token) return;
     const form = e.currentTarget;
     const fd = new FormData(form);
     try {
       await apiFetch("/api/v1/auth/users", {
         method: "POST",
-        headers: { ...authHeaders(token), "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           username: String(fd.get("username") || ""),
           email: String(fd.get("email") || ""),
@@ -122,22 +116,20 @@ export default function AdminPage() {
         }),
       });
       form.reset();
-      setStatusMsg(t("Користувача створено!", "User account created!"));
-      await refreshAll(token);
+      setStatusMsg(t("Користувача створено (пароль захешовано Argon2id)!", "User account created (Argon2id hashed)!"));
+      await refreshAll();
     } catch (err) {
       setStatusMsg(`Error: ${err instanceof Error ? err.message : String(err)}`);
     }
   };
 
-  const handleLogout = () => {
-    window.localStorage.removeItem("ugcc_admin_token");
-    setToken(null);
+  const handleLogout = async () => {
+    await apiFetch("/api/v1/auth/logout", { method: "POST" }).catch(() => {});
     setUser(null);
   };
 
   const handleAudioSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!token) return;
     setStatusMsg("");
     const form = e.currentTarget;
     const fd = new FormData(form);
@@ -146,7 +138,8 @@ export default function AdminPage() {
     try {
       const res = await fetch(apiUrl("/api/v1/audio"), {
         method: "POST",
-        headers: authHeaders(token),
+        headers: csrfHeaders,
+        credentials: "include",
         body: fd,
       });
       if (!res.ok) throw new Error(await res.text());
@@ -154,7 +147,7 @@ export default function AdminPage() {
       setAudioFileUk(null);
       setAudioFileEn(null);
       setStatusMsg(t("Аудіо-молитву успішно опубліковано!", "Audio prayer published successfully!"));
-      await refreshAll(token);
+      await refreshAll();
     } catch (err) {
       setStatusMsg(`Error: ${err instanceof Error ? err.message : String(err)}`);
     }
@@ -162,20 +155,20 @@ export default function AdminPage() {
 
   const handleNewsSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!token) return;
     setStatusMsg("");
     const form = e.currentTarget;
     const fd = new FormData(form);
     try {
       const res = await fetch(apiUrl("/api/v1/news"), {
         method: "POST",
-        headers: authHeaders(token),
+        headers: csrfHeaders,
+        credentials: "include",
         body: fd,
       });
       if (!res.ok) throw new Error(await res.text());
       form.reset();
       setStatusMsg(t("Оголошення опубліковано!", "Announcement published!"));
-      await refreshAll(token);
+      await refreshAll();
     } catch (err) {
       setStatusMsg(`Error: ${err instanceof Error ? err.message : String(err)}`);
     }
@@ -183,12 +176,11 @@ export default function AdminPage() {
 
   const handleLiveUpdate = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!token) return;
     const fd = new FormData(e.currentTarget);
     try {
       await apiFetch("/api/v1/livestream", {
         method: "PUT",
-        headers: { ...authHeaders(token), "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           is_live: fd.get("is_live") === "on",
           youtube_url: String(fd.get("youtube_url") || ""),
@@ -199,7 +191,7 @@ export default function AdminPage() {
         }),
       });
       setStatusMsg(t("Статус трансляції оновлено!", "Livestream settings updated!"));
-      await refreshAll(token);
+      await refreshAll();
     } catch (err) {
       setStatusMsg(`Error: ${err instanceof Error ? err.message : String(err)}`);
     }
@@ -207,14 +199,13 @@ export default function AdminPage() {
 
   const handleEventSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!token) return;
     const form = e.currentTarget;
     const fd = new FormData(form);
     const startRaw = String(fd.get("start_time") || "");
     try {
       await apiFetch("/api/v1/events", {
         method: "POST",
-        headers: { ...authHeaders(token), "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           title_uk: String(fd.get("title_uk") || ""),
           title_en: String(fd.get("title_en") || ""),
@@ -228,7 +219,7 @@ export default function AdminPage() {
       });
       form.reset();
       setStatusMsg(t("Подію додано до календаря!", "Event added to schedule!"));
-      await refreshAll(token);
+      await refreshAll();
     } catch (err) {
       setStatusMsg(`Error: ${err instanceof Error ? err.message : String(err)}`);
     }
@@ -236,13 +227,12 @@ export default function AdminPage() {
 
   const handleBroadcast = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!token) return;
     const form = e.currentTarget;
     const fd = new FormData(form);
     try {
       await apiFetch("/api/v1/notifications", {
         method: "POST",
-        headers: { ...authHeaders(token), "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           title_uk: String(fd.get("title_uk") || ""),
           title_en: String(fd.get("title_en") || ""),
@@ -253,13 +243,13 @@ export default function AdminPage() {
       });
       form.reset();
       setStatusMsg(t("Push-сповіщення надіслано!", "Push announcement dispatched!"));
-      await refreshAll(token);
+      await refreshAll();
     } catch (err) {
       setStatusMsg(`Error: ${err instanceof Error ? err.message : String(err)}`);
     }
   };
 
-  if (!token || !user) {
+  if (!user) {
     return (
       <div className="mx-auto max-w-md rounded-3xl border border-borderWarm bg-white p-8 shadow-md">
         <div className="flex items-center gap-3">
@@ -502,11 +492,8 @@ export default function AdminPage() {
                 <button
                   type="button"
                   onClick={async () => {
-                    await apiFetch(`/api/v1/audio/${a.id}`, {
-                      method: "DELETE",
-                      headers: authHeaders(token),
-                    });
-                    await refreshAll(token);
+                    await apiFetch(`/api/v1/audio/${a.id}`, { method: "DELETE" });
+                    await refreshAll();
                   }}
                   className="rounded-lg p-2 text-liveRed hover:bg-red-50"
                   aria-label="Delete"
@@ -595,11 +582,8 @@ export default function AdminPage() {
                 <button
                   type="button"
                   onClick={async () => {
-                    await apiFetch(`/api/v1/news/${n.id}`, {
-                      method: "DELETE",
-                      headers: authHeaders(token),
-                    });
-                    await refreshAll(token);
+                    await apiFetch(`/api/v1/news/${n.id}`, { method: "DELETE" });
+                    await refreshAll();
                   }}
                   className="rounded-lg p-2 text-liveRed hover:bg-red-50"
                 >
@@ -756,11 +740,8 @@ export default function AdminPage() {
                 <button
                   type="button"
                   onClick={async () => {
-                    await apiFetch(`/api/v1/events/${ev.id}`, {
-                      method: "DELETE",
-                      headers: authHeaders(token),
-                    });
-                    await refreshAll(token);
+                    await apiFetch(`/api/v1/events/${ev.id}`, { method: "DELETE" });
+                    await refreshAll();
                   }}
                   className="rounded-lg p-2 text-liveRed hover:bg-red-50"
                 >
@@ -863,8 +844,8 @@ export default function AdminPage() {
               name="password"
               type="password"
               required
-              minLength={6}
-              placeholder={t("Пароль (мін. 6 символів)", "Password (min 6 chars)")}
+              minLength={12}
+              placeholder={t("Пароль (мін. 12 символів, A-z + цифра)", "Password (min 12 chars, A-z + digit)")}
               className="w-full rounded-xl border border-borderWarm bg-parchment px-3 py-2 text-sm"
             />
             <select

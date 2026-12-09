@@ -14,9 +14,10 @@ body {
 
 .font-serif-title {
   font-family: var(--font-display);
+  letter-spacing: 0.01em;
 }
 
 dialog::backdrop {
-  background: rgba(11, 29, 56, 0.65);
+  background: rgba(27, 57, 77, 0.68);
   backdrop-filter: blur(6px);
 }

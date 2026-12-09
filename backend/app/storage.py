@@ -22,6 +22,45 @@ def sanitize_filename(filename: str) -> str:
     return clean[:120] or "upload"
 
 
+def validate_magic_bytes(ext: str, data: bytes) -> None:
+    """Validate file magic headers to block disguised scripts/executables (OWASP File Upload)."""
+    head = data[:16]
+    if ext == ".pdf":
+        if not head.startswith(b"%PDF-"):
+            raise HTTPException(status_code=400, detail="Invalid PDF file signature")
+        return
+
+    if ext == ".wav":
+        if not (head.startswith(b"RIFF") and head[8:12] == b"WAVE"):
+            raise HTTPException(status_code=400, detail="Invalid WAV file signature")
+        return
+
+    if ext == ".mp3":
+        if not (head.startswith(b"ID3") or (len(head) >= 2 and head[0] == 0xFF and (head[1] & 0xE0) == 0xE0)):
+            raise HTTPException(status_code=400, detail="Invalid MP3 file signature")
+        return
+
+    if ext == ".m4a":
+        if len(head) < 12 or head[4:8] != b"ftyp":
+            raise HTTPException(status_code=400, detail="Invalid M4A/MP4 audio signature")
+        return
+
+    if ext == ".ogg":
+        if not head.startswith(b"OggS"):
+            raise HTTPException(status_code=400, detail="Invalid OGG file signature")
+        return
+
+    if ext == ".flac":
+        if not head.startswith(b"fLaC"):
+            raise HTTPException(status_code=400, detail="Invalid FLAC file signature")
+        return
+
+    if ext == ".aac":
+        if not (len(head) >= 2 and head[0] == 0xFF and (head[1] & 0xF0) == 0xF0):
+            raise HTTPException(status_code=400, detail="Invalid AAC file signature")
+        return
+
+
 class MediaStorage:
     """Unified media storage: local Podman volume by default, or S3 / MinIO / Cloudflare R2."""
 
@@ -48,11 +87,30 @@ class MediaStorage:
                 detail=f"Unsupported file extension '{ext}'. Allowed: {', '.join(sorted(allowed_exts))}",
             )
 
-        data = await upload.read()
+        max_mb = self.settings.max_pdf_upload_mb if ext == ".pdf" else self.settings.max_audio_upload_mb
+        max_bytes = max_mb * 1024 * 1024
+
+        chunks: list[bytes] = []
+        total = 0
+        while True:
+            chunk = await upload.read(1024 * 1024)
+            if not chunk:
+                break
+            total += len(chunk)
+            if total > max_bytes:
+                raise HTTPException(
+                    status_code=413,
+                    detail=f"File too large. Maximum allowed size is {max_mb} MB.",
+                )
+            chunks.append(chunk)
+
+        data = b"".join(chunks)
         if not data:
             raise HTTPException(status_code=400, detail="Uploaded file is empty")
 
-        object_key = f"{subfolder}/{uuid.uuid4().hex}_{original}"
+        validate_magic_bytes(ext, data)
+
+        object_key = f"{subfolder}/{uuid.uuid4().hex}{ext}"
         return self.save_bytes(object_key, data, upload.content_type)
 
     def save_bytes(self, object_key: str, data: bytes, content_type: str | None = None) -> str:

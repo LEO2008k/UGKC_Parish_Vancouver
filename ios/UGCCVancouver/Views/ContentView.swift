@@ -117,7 +117,7 @@ public struct ContentView: View {
     private var loginScreen: some View {
         VStack(spacing: ParishSpacing.md) {
             Text("☦").font(.system(size: 48)).foregroundColor(ParishColors.brandAccent)
-            Text(store.language == .uk ? "Покрова УГКЦ • Ванкувер" : "Holy Protection UGCC • Vancouver")
+            Text(store.language == .uk ? "Собор Пресвятої Євхаристії · HEUCC" : "Holy Eucharist Cathedral · HEUCC")
                 .font(.title2.bold())
                 .foregroundColor(ParishColors.brandPrimary)
             TextField(store.language == .uk ? "Логін або Email" : "Username or Email", text: $loginText)
@@ -162,7 +162,7 @@ public struct ContentView: View {
                 Label(tab.title(store.language), systemImage: tab.systemImage)
                     .tag(tab)
             }
-            .navigationTitle(store.language == .uk ? "Покрова УГКЦ" : "Holy Protection")
+            .navigationTitle(store.language == .uk ? "Собор Євхаристії" : "Holy Eucharist")
             .toolbar { languageButton }
         } detail: {
             destinationView(for: selectedTab ?? .today)
@@ -219,7 +219,7 @@ public struct ContentView: View {
                         Text(store.language == .uk ? "Слава Ісусу Христу!" : "Glory to Jesus Christ!")
                             .font(.caption.bold())
                             .foregroundColor(ParishColors.brandAccentLight)
-                        Text(store.language == .uk ? "Парафія Покрови УГКЦ • Ванкувер" : "Holy Protection UGCC • Vancouver")
+                        Text(store.language == .uk ? "Собор Пресвятої Євхаристії · Нью-Вестмінстер" : "Holy Eucharist Cathedral · New Westminster")
                             .font(.title2.bold())
                             .foregroundColor(.white)
                     }

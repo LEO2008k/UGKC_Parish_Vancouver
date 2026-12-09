@@ -29,10 +29,10 @@
 - **Swagger / OpenAPI документація:** `http://192.168.4.10/docs`
 - **Healthcheck API:** `http://192.168.4.10/api/v1/health`
 
-### Стартові облікові записи (авторизація по логіну або email + пароль; змініть у `deploy/podman/.env` для продакшну)
-- **Адміністратор (`admin`):** логін `admin` (або `admin@ugccvancouver.ca`) / `PokrovaAdmin2026!`
-- **Священник (`priest`):** логін `priest` (або `priest@ugccvancouver.ca`) / `PokrovaPriest2026!`
-- **Парафіянин (`member`):** логін `parishioner` (або `member@ugccvancouver.ca`) / `Pokrova2026!`
+### Авторизація та кібербезпека (OWASP)
+- Паролі зберігаються виключно у вигляді хешів **Argon2id** (`64 MiB`, `3 iterations`, унікальна сіль).
+- У репозиторії **немає жодних захардкоджених паролів або секретів** — вони генеруються лише локально на Raspberry Pi у файлі `deploy/podman/.env` (`chmod 600`, у `.gitignore`).
+- Деталі архітектури безпеки дивіться в [SECURITY.md](./SECURITY.md).
 
 ### Гілки GitHub та автоматичне оновлення GitHub Pages
 - `main` — спільні контракти (`shared/`), FastAPI бекенд (`backend/`), Next.js Web + Admin (`web/`), Podman деплой (`deploy/podman/`), портал GitHub Pages (`docs/`).

@@ -3,10 +3,12 @@ services:
     image: docker.io/library/postgres:16-alpine
     container_name: ugcc-postgres
     restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-ugcc_parish}
       POSTGRES_USER: ${POSTGRES_USER:-ugcc}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ugcc_parish_secure_2026}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set strong POSTGRES_PASSWORD in .env}
     volumes:
       - pg_data:/var/lib/postgresql/data
     healthcheck:
@@ -16,24 +18,30 @@ services:
       retries: 12
 
   backend:
-    build:
-      context: ../../backend
-      dockerfile: Containerfile
+    image: ghcr.io/leo2008k/ugcc_parish_vancouver/backend:latest
     container_name: ugcc-backend
     restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     depends_on:
       postgres:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-ugcc}:${POSTGRES_PASSWORD:-ugcc_parish_secure_2026}@postgres:5432/${POSTGRES_DB:-ugcc_parish}
-      JWT_SECRET: ${JWT_SECRET:-ugcc-vancouver-jwt-secret-change-me-2026}
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-ugcc}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-ugcc_parish}
+      JWT_SECRET: ${JWT_SECRET:?Set 64-char random JWT_SECRET in .env}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      ENABLE_API_DOCS: ${ENABLE_API_DOCS:-false}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://192.168.4.10,https://leo2008k.github.io}
       STORAGE_BACKEND: ${STORAGE_BACKEND:-local}
       MEDIA_ROOT: /data/media
       PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
-      DEFAULT_ADMIN_EMAIL: ${DEFAULT_ADMIN_EMAIL:-admin@ugccvancouver.ca}
-      DEFAULT_ADMIN_PASSWORD: ${DEFAULT_ADMIN_PASSWORD:-PokrovaAdmin2026!}
-      DEFAULT_PRIEST_EMAIL: ${DEFAULT_PRIEST_EMAIL:-priest@ugccvancouver.ca}
-      DEFAULT_PRIEST_PASSWORD: ${DEFAULT_PRIEST_PASSWORD:-PokrovaPriest2026!}
+      DEFAULT_ADMIN_EMAIL: ${DEFAULT_ADMIN_EMAIL:-}
+      DEFAULT_ADMIN_PASSWORD: ${DEFAULT_ADMIN_PASSWORD:-}
+      DEFAULT_PRIEST_EMAIL: ${DEFAULT_PRIEST_EMAIL:-}
+      DEFAULT_PRIEST_PASSWORD: ${DEFAULT_PRIEST_PASSWORD:-}
       S3_ENDPOINT_URL: ${S3_ENDPOINT_URL:-}
       S3_BUCKET: ${S3_BUCKET:-ugcc-media}
       S3_ACCESS_KEY: ${S3_ACCESS_KEY:-}
@@ -41,26 +49,24 @@ services:
       S3_PUBLIC_URL: ${S3_PUBLIC_URL:-}
     volumes:
       - media_data:/data/media
-    ports:
-      - "8000:8000"
 
   web:
-    build:
-      context: ../../web
-      dockerfile: Containerfile
-      args:
-        NEXT_PUBLIC_API_URL: ""
+    image: ghcr.io/leo2008k/ugcc_parish_vancouver/web:latest
     container_name: ugcc-web
     restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     depends_on:
       - backend
-    ports:
-      - "3000:3000"
 
   caddy:
     image: docker.io/library/caddy:2-alpine
     container_name: ugcc-caddy
     restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
     depends_on:
       - backend
       - web
