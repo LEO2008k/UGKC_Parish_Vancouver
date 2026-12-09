@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { BookOpen, Calendar, Clock, Play, Radio, Sparkles } from "lucide-react";
+import { BookOpen, Calendar, Clock, ExternalLink, Heart, Play, Radio, Sparkles } from "lucide-react";
 import {
   apiFetch,
   formatDuration,
@@ -45,54 +45,80 @@ export default function TodayPage() {
   const upcomingEvent = events.find((e) => new Date(e.start_time).getTime() >= Date.now()) || events[0];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {/* Live Stream Alert Banner */}
       {live?.is_live && (
         <Link
           href="/live"
-          className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-liveRed px-5 py-4 text-white shadow-lg transition hover:brightness-110"
+          className="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-liveRed px-6 py-4 text-white shadow-md transition hover:brightness-105"
         >
           <div className="flex items-center gap-3">
-            <span className="inline-flex h-3 w-3 animate-pulse rounded-full bg-white" />
+            <span className="inline-flex h-2.5 w-2.5 animate-pulse rounded-full bg-white" />
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-white/90">
-                {t("Зараз наживо на YouTube", "Live Now on YouTube")}
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/90">
+                {t("Зараз наживо · @HolyEucharistCathedral", "Live Now · @HolyEucharistCathedral")}
               </p>
-              <p className="font-serif-title text-lg font-bold">{pick(live.title)}</p>
+              <p className="font-serif-title text-xl font-semibold">{pick(live.title)}</p>
             </div>
           </div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-liveRed">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-semibold text-liveRed">
             <Radio className="h-4 w-4" />
-            {t("Дивитися трансляцію", "Watch Live")}
+            {t("Дивитися", "Watch Live")}
           </span>
         </Link>
       )}
 
-      {/* Hero Card: Parish Greeting + Next Liturgy */}
-      <section className="overflow-hidden rounded-3xl bg-gradient-to-br from-navy via-navy to-navyLight p-6 text-white shadow-xl md:p-8">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div className="space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-widest text-goldLight">
-              {t("Слава Ісусу Христу!", "Glory to Jesus Christ!")}
-            </p>
-            <h1 className="font-serif-title text-2xl font-bold md:text-3xl">
-              {t("Парафія Покрови Пресвятої Богородиці", "Holy Protection UGCC Parish")}
-            </h1>
-            <p className="text-sm text-white/80">
+      {/* Editorial Hero inspired by heucc.co/uk */}
+      <section className="overflow-hidden rounded-2xl border border-borderWarm bg-gradient-to-br from-navyDark via-navy to-navyLight p-7 text-white shadow-lg md:p-10">
+        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <div className="max-w-xl space-y-3">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-goldLight">
               {t(
-                "550 W 14th Ave, Ванкувер • Аудіо-молитви, розклад, трансляції та вісник",
-                "550 W 14th Ave, Vancouver • Audio prayers, liturgy schedule, live streams & parish news",
+                "Українська Греко-Католицька Церква · Британська Колумбія",
+                "Ukrainian Catholic Eparchy of New Westminster · BC",
               )}
             </p>
+            <h1 className="font-serif-title text-3xl font-semibold leading-tight md:text-4xl">
+              {t(
+                "Собор Пресвятої Євхаристії, УГКЦ",
+                "Holy Eucharist Ukrainian Catholic Cathedral",
+              )}
+            </h1>
+            <p className="text-sm leading-relaxed text-white/80">
+              {t(
+                "HEUCC — це спільнота віри, що ґрунтується на любові до Бога. 501 4th Avenue, Нью-Вестмінстер.",
+                "HEUCC is a community of faith rooted in the love of God. 501 4th Avenue, New Westminster, BC.",
+              )}
+            </p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Link
+                href="/live"
+                className="inline-flex items-center gap-2 rounded-lg bg-gold px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:brightness-110"
+              >
+                <Radio className="h-3.5 w-3.5" />
+                {t("YouTube трансляції", "YouTube Streams")}
+              </Link>
+              <a
+                href="https://www.heucc.co/uk/donate"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-white/20"
+              >
+                <Heart className="h-3.5 w-3.5 text-goldLight" />
+                {t("Пожертвувати", "Donate")}
+              </a>
+            </div>
           </div>
 
           {upcomingEvent && (
-            <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur md:min-w-[290px]">
-              <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-goldLight">
+            <div className="rounded-xl border border-white/15 bg-white/10 p-5 backdrop-blur lg:min-w-[300px]">
+              <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-goldLight">
                 <Clock className="h-3.5 w-3.5" />
-                {t("Найближче богослужіння", "Next Service")}
+                {t("Найближче богослужіння", "Next Liturgical Service")}
               </p>
-              <p className="mt-1 font-serif-title text-base font-bold">{pick(upcomingEvent.title)}</p>
+              <p className="mt-1.5 font-serif-title text-xl font-semibold">
+                {pick(upcomingEvent.title)}
+              </p>
               <p className="mt-1 text-xs text-white/80">
                 {new Date(upcomingEvent.start_time).toLocaleString(lang === "uk" ? "uk-UA" : "en-CA", {
                   weekday: "short",
@@ -108,75 +134,132 @@ export default function TodayPage() {
         </div>
       </section>
 
+      {/* Weekly Cathedral Liturgical Schedule Strip (exact heucc.co/uk schedule) */}
+      <section className="rounded-2xl border border-borderWarm bg-white p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-borderWarm pb-4">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">
+              {t("ЛІТУРГІЙНИЙ РОЗКЛАД СОБОРУ", "CATHEDRAL LITURGICAL SCHEDULE")}
+            </p>
+            <h2 className="font-serif-title text-2xl font-semibold text-navy">
+              {t("Щотижневі богослужіння · 501 4th Ave", "Weekly Services · 501 4th Ave")}
+            </h2>
+          </div>
+          <Link
+            href="/calendar"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-navy hover:text-gold"
+          >
+            <Calendar className="h-3.5 w-3.5" />
+            {t("Повний календар →", "Full Calendar →")}
+          </Link>
+        </div>
+
+        <div className="mt-5 grid gap-4 md:grid-cols-3">
+          <div className="rounded-xl bg-parchment p-4">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-navy">
+              {t("Неділя", "Sundays")}
+            </p>
+            <ul className="mt-2.5 space-y-1.5 text-sm text-[#4A4942]">
+              <li><strong className="text-navy">8:00</strong> — {t("Недільна Утреня (англ.)", "Sunday Matins (EN)")}</li>
+              <li><strong className="text-navy">9:00</strong> — {t("Божественна Літургія (англ.)", "Divine Liturgy (EN)")}</li>
+              <li><strong className="text-navy">10:30</strong> — {t("Божественна Літургія (укр.)", "Divine Liturgy (UK)")}</li>
+            </ul>
+          </div>
+          <div className="rounded-xl bg-parchment p-4">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-navy">
+              {t("Щодня (Вт–Сб)", "Daily (Tue–Sat)")}
+            </p>
+            <ul className="mt-2.5 space-y-1.5 text-sm text-[#4A4942]">
+              <li><strong className="text-navy">8:45</strong> — {t("Божественна Літургія (укр./англ.)", "Divine Liturgy (UK/EN)")}</li>
+            </ul>
+          </div>
+          <div className="rounded-xl bg-parchment p-4">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-navy">
+              {t("Субота", "Saturdays")}
+            </p>
+            <ul className="mt-2.5 space-y-1.5 text-sm text-[#4A4942]">
+              <li><strong className="text-navy">18:00</strong> — {t("Велика Вечірня", "Great Vespers")}</li>
+              <li className="pt-1 text-xs">
+                <a
+                  href="https://www.heucc.co/uk/bulletins"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-navy underline"
+                >
+                  {t("Актуальний бюлетень", "Weekly Bulletin")}
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       {loading ? (
-        <div className="rounded-2xl border border-borderWarm bg-white p-8 text-center text-sm text-slate-500">
-          {t("Завантаження даних парафії...", "Loading parish data...")}
+        <div className="rounded-2xl border border-borderWarm bg-white p-8 text-center text-sm text-[#616057]">
+          {t("Завантаження даних собору...", "Loading cathedral data...")}
         </div>
       ) : (
         <div className="grid gap-6 lg:grid-cols-12">
-          {/* Daily Readings Card (Amen-style) */}
-          <section className="rounded-2xl border border-borderWarm bg-white p-6 shadow-sm lg:col-span-7">
+          {/* Daily Readings Card */}
+          <section className="rounded-2xl border border-borderWarm bg-white p-6 lg:col-span-7">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-goldMuted px-3 py-1 text-xs font-semibold text-navy">
-                <Sparkles className="h-3.5 w-3.5 text-gold" />
-                {t("Сьогодні у літургійному календарі", "Today in the Liturgical Calendar")}
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">
+                <Sparkles className="h-3.5 w-3.5" />
+                {t("Читання дня", "Daily Liturgical Readings")}
               </span>
-              {reading && (
-                <span className="text-xs font-medium text-slate-500">{reading.reading_date}</span>
-              )}
+              {reading && <span className="text-xs text-[#8F8F8F]">{reading.reading_date}</span>}
             </div>
 
             {reading ? (
-              <div className="mt-4 space-y-4">
-                <h2 className="font-serif-title text-xl font-bold text-navy">{pick(reading.feast)}</h2>
+              <div className="mt-3 space-y-4">
+                <h2 className="font-serif-title text-2xl font-semibold text-navy">
+                  {pick(reading.feast)}
+                </h2>
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-xl bg-parchment p-3.5">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-gold">
+                  <div className="rounded-xl border border-borderWarm bg-parchment p-3.5">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">
                       {t("Апостол", "Epistle")}
                     </p>
-                    <p className="mt-1 font-semibold text-navy">{pick(reading.epistle_ref)}</p>
+                    <p className="mt-1 font-medium text-navy">{pick(reading.epistle_ref)}</p>
                   </div>
-                  <div className="rounded-xl bg-parchment p-3.5">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-gold">
+                  <div className="rounded-xl border border-borderWarm bg-parchment p-3.5">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">
                       {t("Євангеліє", "Gospel")}
                     </p>
-                    <p className="mt-1 font-semibold text-navy">{pick(reading.gospel_ref)}</p>
+                    <p className="mt-1 font-medium text-navy">{pick(reading.gospel_ref)}</p>
                   </div>
                 </div>
-                <p className="text-sm leading-relaxed text-slate-700">{pick(reading.reflection)}</p>
+                <p className="text-sm leading-relaxed text-[#4A4942]">{pick(reading.reflection)}</p>
               </div>
-            ) : (
-              <p className="mt-4 text-sm text-slate-500">
-                {t("Читання дня оновлюються.", "Daily readings are being updated.")}
-              </p>
-            )}
+            ) : null}
           </section>
 
-          {/* Quick Audio Prayers Carousel */}
-          <section className="rounded-2xl border border-borderWarm bg-white p-6 shadow-sm lg:col-span-5">
+          {/* Audio Prayers */}
+          <section className="rounded-2xl border border-borderWarm bg-white p-6 lg:col-span-5">
             <div className="flex items-center justify-between">
-              <h2 className="font-serif-title text-lg font-bold text-navy">
-                {t("Аудіо-молитви дня", "Daily Audio Prayers")}
+              <h2 className="font-serif-title text-2xl font-semibold text-navy">
+                {t("Аудіо-молитви", "Audio Prayers")}
               </h2>
-              <Link href="/pray" className="text-xs font-semibold text-gold hover:underline">
-                {t("Усі молитви →", "All prayers →")}
+              <Link href="/pray" className="text-xs font-semibold uppercase tracking-wider text-gold hover:underline">
+                {t("Усі →", "All →")}
               </Link>
             </div>
-            <div className="mt-4 space-y-3">
+            <div className="mt-4 space-y-2.5">
               {prayers.slice(0, 4).map((p) => (
                 <button
                   key={p.id}
                   type="button"
                   onClick={() => playPrayer(p)}
-                  className="flex w-full items-center justify-between gap-3 rounded-xl border border-borderWarm bg-parchment/70 p-3 text-left transition hover:border-gold hover:bg-goldMuted/40"
+                  className="flex w-full items-center justify-between gap-3 rounded-xl border border-borderWarm bg-parchment/70 p-3 text-left transition hover:border-navy/40 hover:bg-parchment"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-navy">{pick(p.title)}</p>
-                    <p className="truncate text-xs text-slate-500">
+                    <p className="truncate text-sm font-medium text-navy">{pick(p.title)}</p>
+                    <p className="truncate text-xs text-[#616057]">
                       {pick(p.speaker)} · {formatDuration(p.duration_sec)}
                     </p>
                   </div>
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy text-gold">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy text-goldLight">
                     <Play className="h-4 w-4 translate-x-0.5" />
                   </span>
                 </button>
@@ -184,39 +267,33 @@ export default function TodayPage() {
             </div>
           </section>
 
-          {/* Latest News Preview */}
-          <section className="rounded-2xl border border-borderWarm bg-white p-6 shadow-sm lg:col-span-12">
-            <div className="flex items-center justify-between">
-              <h2 className="font-serif-title text-lg font-bold text-navy">
-                {t("Останні оголошення парафії", "Latest Parish Announcements")}
+          {/* Latest Cathedral News */}
+          <section className="rounded-2xl border border-borderWarm bg-white p-6 lg:col-span-12">
+            <div className="flex items-center justify-between border-b border-borderWarm pb-3">
+              <h2 className="font-serif-title text-2xl font-semibold text-navy">
+                {t("Оголошення та життя парафії", "Parish Life & Announcements")}
               </h2>
-              <div className="flex gap-4 text-xs font-semibold">
-                <Link href="/calendar" className="inline-flex items-center gap-1 text-navy hover:underline">
-                  <Calendar className="h-3.5 w-3.5 text-gold" />
-                  {t("Розклад", "Schedule")}
-                </Link>
-                <Link href="/news" className="inline-flex items-center gap-1 text-gold hover:underline">
-                  <BookOpen className="h-3.5 w-3.5" />
-                  {t("Усі новини →", "All news →")}
-                </Link>
-              </div>
+              <Link href="/news" className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-navy hover:text-gold">
+                <BookOpen className="h-3.5 w-3.5" />
+                {t("Усі новини →", "All News →")}
+              </Link>
             </div>
             <div className="mt-4 grid gap-4 md:grid-cols-3">
               {news.slice(0, 3).map((post) => (
                 <article
                   key={post.id}
-                  className="flex flex-col justify-between rounded-xl border border-borderWarm bg-parchment/50 p-4"
+                  className="flex flex-col justify-between rounded-xl border border-borderWarm bg-parchment/60 p-4"
                 >
                   <div>
                     {post.pinned && (
-                      <span className="mb-2 inline-block rounded-full bg-gold px-2.5 py-0.5 text-[10px] font-bold uppercase text-navy">
+                      <span className="mb-2 inline-block rounded bg-gold px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
                         {t("Важливо", "Pinned")}
                       </span>
                     )}
-                    <h3 className="font-serif-title text-base font-bold text-navy">{pick(post.title)}</h3>
-                    <p className="mt-2 line-clamp-3 text-sm text-slate-600">{pick(post.body)}</p>
+                    <h3 className="font-serif-title text-lg font-semibold text-navy">{pick(post.title)}</h3>
+                    <p className="mt-2 line-clamp-3 text-sm text-[#616057]">{pick(post.body)}</p>
                   </div>
-                  <p className="mt-4 text-xs text-slate-400">{post.author_name}</p>
+                  <p className="mt-4 text-xs text-[#8F8F8F]">{post.author_name}</p>
                 </article>
               ))}
             </div>

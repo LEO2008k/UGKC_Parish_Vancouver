@@ -1,49 +1,49 @@
 {
-  "$schema": "https://ugcc-vancouver.parish/design-tokens.schema.json",
+  "$schema": "https://heucc.co/design-tokens.schema.json",
   "meta": {
-    "name": "Holy Protection UGCC Vancouver Design System",
-    "version": "1.0.0",
-    "parish": "Парафія Покрови Пресвятої Богородиці УГКЦ • Ванкувер"
+    "name": "Holy Eucharist Ukrainian Catholic Cathedral (HEUCC) Design System",
+    "version": "2.0.0",
+    "parish": "Собор Пресвятої Євхаристії, УГКЦ • Нью-Вестмінстер (heucc.co)"
   },
   "color": {
     "brand": {
-      "primary": "#132C52",
-      "primaryDark": "#0B1D38",
-      "primaryLight": "#24477A",
-      "accent": "#C89B3C",
-      "accentLight": "#E3C275",
-      "accentMuted": "#F5ECD4"
+      "primary": "#2B5672",
+      "primaryDark": "#1B394D",
+      "primaryLight": "#3E6F8E",
+      "accent": "#B8924A",
+      "accentLight": "#D4B475",
+      "accentMuted": "#F3ECD9"
     },
     "surface": {
-      "background": "#FAF8F4",
+      "background": "#F7F5EE",
       "card": "#FFFFFF",
-      "elevated": "#F2EDE3",
-      "border": "#E5DEC9",
-      "darkBackground": "#0E1726",
-      "darkCard": "#162238",
-      "darkBorder": "#253654"
+      "elevated": "#EFECE2",
+      "border": "#DDD8CB",
+      "darkBackground": "#14222D",
+      "darkCard": "#1C2E3C",
+      "darkBorder": "#2D4658"
     },
     "text": {
-      "primary": "#182230",
-      "secondary": "#4E5B6E",
-      "muted": "#7A8699",
+      "primary": "#202020",
+      "secondary": "#616057",
+      "muted": "#8F8F8F",
       "onPrimary": "#FFFFFF",
-      "onAccent": "#132C52",
-      "darkPrimary": "#F5F3EE",
-      "darkSecondary": "#B3BFD0"
+      "onAccent": "#1B394D",
+      "darkPrimary": "#F7F5EE",
+      "darkSecondary": "#C4CFD6"
     },
     "semantic": {
-      "live": "#C62828",
-      "success": "#1E7B4E",
-      "warning": "#B7791F",
-      "fastStrict": "#7A2E6E",
-      "fastNoMeat": "#2E6F7A"
+      "live": "#C83232",
+      "success": "#246B4A",
+      "warning": "#B57B24",
+      "fastStrict": "#6E3562",
+      "fastNoMeat": "#2B5672"
     }
   },
   "radius": {
-    "sm": 8,
-    "md": 14,
-    "lg": 20,
+    "sm": 4,
+    "md": 10,
+    "lg": 16,
     "pill": 999
   },
   "spacing": {
@@ -54,16 +54,16 @@
     "xl": 32
   },
   "typography": {
-    "displayFont": "Georgia, 'Noto Serif', serif",
-    "bodyFont": "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+    "displayFont": "'Cormorant Garamond', Georgia, 'Times New Roman', serif",
+    "bodyFont": "'Montserrat', 'Avenir Next', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
     "scale": {
       "xs": 12,
       "sm": 14,
       "base": 16,
-      "lg": 18,
-      "xl": 22,
-      "2xl": 28,
-      "3xl": 36
+      "lg": 19,
+      "xl": 24,
+      "2xl": 32,
+      "3xl": 42
     }
   }
 }

@@ -18,9 +18,7 @@ services:
       retries: 12
 
   backend:
-    build:
-      context: ../../backend
-      dockerfile: Containerfile
+    image: ghcr.io/leo2008k/ugcc_parish_vancouver/backend:latest
     container_name: ugcc-backend
     restart: unless-stopped
     security_opt:
@@ -53,11 +51,7 @@ services:
       - media_data:/data/media
 
   web:
-    build:
-      context: ../../web
-      dockerfile: Containerfile
-      args:
-        NEXT_PUBLIC_API_URL: ""
+    image: ghcr.io/leo2008k/ugcc_parish_vancouver/web:latest
     container_name: ugcc-web
     restart: unless-stopped
     security_opt:

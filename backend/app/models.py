@@ -80,7 +80,7 @@ class ParishEvent(Base):
     liturgical_language: Mapped[str] = mapped_column(String(64), default="UKR / ENG", nullable=False)
     location: Mapped[str] = mapped_column(
         String(255),
-        default="Holy Protection UGCC, 550 W 14th Ave, Vancouver, BC",
+        default="Holy Eucharist Ukrainian Catholic Cathedral, 501 4th Ave, New Westminster, BC",
         nullable=False,
     )
     is_feast: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
@@ -109,17 +109,17 @@ class LivestreamConfig(Base):
     youtube_url: Mapped[str] = mapped_column(String(512), default="", nullable=False)
     channel_url: Mapped[str] = mapped_column(
         String(512),
-        default="https://www.youtube.com/@stmarysbc",
+        default="https://www.youtube.com/@HolyEucharistCathedral/streams",
         nullable=False,
     )
     title_uk: Mapped[str] = mapped_column(
         String(255),
-        default="Божественна Літургія — Парафія Покрови УГКЦ Ванкувер",
+        default="Божественна Літургія — Собор Пресвятої Євхаристії УГКЦ (Нью-Вестмінстер)",
         nullable=False,
     )
     title_en: Mapped[str] = mapped_column(
         String(255),
-        default="Divine Liturgy — Holy Protection UGCC Vancouver",
+        default="Divine Liturgy — Holy Eucharist Ukrainian Catholic Cathedral (New Westminster)",
         nullable=False,
     )
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False)

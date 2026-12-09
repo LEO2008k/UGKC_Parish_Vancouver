@@ -89,7 +89,7 @@ private fun ParishAppRoot(audioController: ParishAudioController) {
             Card(shape = RoundedCornerShape(ParishRadius.Lg), modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth()) {
                 Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(
-                        text = if (lang == ParishLang.UK) "Вхід · Покрова УГКЦ" else "Sign In · Holy Protection UGCC",
+                        text = if (lang == ParishLang.UK) "Вхід · Собор Євхаристії (HEUCC)" else "Sign In · Holy Eucharist (HEUCC)",
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = ParishColors.BrandPrimary
@@ -148,7 +148,7 @@ private fun ParishAppRoot(audioController: ParishAudioController) {
                 ),
                 title = {
                     Text(
-                        text = if (lang == ParishLang.UK) "Покрова УГКЦ • Ванкувер" else "Holy Protection UGCC",
+                        text = if (lang == ParishLang.UK) "Собор Євхаристії · HEUCC" else "Holy Eucharist · HEUCC",
                         fontWeight = FontWeight.Bold
                     )
                 },
