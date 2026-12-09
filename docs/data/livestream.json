@@ -1,0 +1,31 @@
+{
+  "isLive": false,
+  "channelUrl": "https://www.youtube.com/@HolyEucharistCathedral/streams",
+  "channelId": "UCPp1JaDotIj_4h3aAJq0Srg",
+  "liveVideoId": "ZjsTbgcUrQs",
+  "liveTitleUk": "Божественна Літургія — Собор Пресвятої Євхаристії (HEUCC)",
+  "liveTitleEn": "Divine Liturgy — Holy Eucharist Ukrainian Catholic Cathedral",
+  "googleDriveFolderUrl": "https://drive.google.com",
+  "archive": [
+    {
+      "id": "ZjsTbgcUrQs",
+      "titleUk": "Божественна Літургія / Divine Liturgy — 9 грудня",
+      "titleEn": "Divine Liturgy / Божественна Літургія — Dec 9"
+    },
+    {
+      "id": "-QxUk1F-Hg8",
+      "titleUk": "День 25 — Святість через Дар Слова",
+      "titleEn": "Day 25 — Holiness through the Gift of the Word"
+    },
+    {
+      "id": "IUDv_anazNI",
+      "titleUk": "Молебень Еммануїлу / Emmanuel Moleben — 8 грудня",
+      "titleEn": "Emmanuel Moleben — Dec 8"
+    },
+    {
+      "id": "t9cFdZSyXVo",
+      "titleUk": "Божественна Літургія / Divine Liturgy — 8 грудня",
+      "titleEn": "Divine Liturgy / Божественна Літургія — Dec 8"
+    }
+  ]
+}

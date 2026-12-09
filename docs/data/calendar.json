@@ -1,0 +1,113 @@
+[
+  {
+    "id": "sun-matins",
+    "category": "liturgy",
+    "badgeUk": "Неділя · 8:00",
+    "badgeEn": "Sunday · 8:00 AM",
+    "uk": "Недільна Утреня (англійською)",
+    "en": "Sunday Matins (English)",
+    "descUk": "Молитва Недільної Утрені у Соборі Пресвятої Євхаристії, 501 4th Ave.",
+    "descEn": "Sunday Matins at Holy Eucharist Cathedral, 501 4th Ave.",
+    "weekday": 0,
+    "hour": 8,
+    "minute": 0
+  },
+  {
+    "id": "sun-liturgy-en",
+    "category": "liturgy",
+    "badgeUk": "Неділя · 9:00",
+    "badgeEn": "Sunday · 9:00 AM",
+    "uk": "Божественна Літургія (англійською)",
+    "en": "Sunday Divine Liturgy (English)",
+    "descUk": "Недільна Божественна Літургія англійською з прямою трансляцією @HolyEucharistCathedral.",
+    "descEn": "Sunday Divine Liturgy in English streamed live on @HolyEucharistCathedral.",
+    "weekday": 0,
+    "hour": 9,
+    "minute": 0
+  },
+  {
+    "id": "sun-liturgy-uk",
+    "category": "liturgy",
+    "badgeUk": "Неділя · 10:30",
+    "badgeEn": "Sunday · 10:30 AM",
+    "uk": "Божественна Літургія (українською)",
+    "en": "Sunday Divine Liturgy (Ukrainian)",
+    "descUk": "Урочиста недільна Літургія українською мовою. Хор «Svitlo» та парафіяльна спільнота.",
+    "descEn": "Solemn Sunday Divine Liturgy in Ukrainian with Choir 'Svitlo' and fellowship.",
+    "weekday": 0,
+    "hour": 10,
+    "minute": 30
+  },
+  {
+    "id": "daily-liturgy",
+    "category": "liturgy",
+    "badgeUk": "Вт–Сб · 8:45",
+    "badgeEn": "Tue–Sat · 8:45 AM",
+    "uk": "Щоденна Божественна Літургія (укр./англ.)",
+    "en": "Daily Divine Liturgy (UK/EN)",
+    "descUk": "Щоденна ранішня Літургія з вівторка по суботу о 8:45.",
+    "descEn": "Daily morning Divine Liturgy Tuesday through Saturday at 8:45 AM.",
+    "weekday": 2,
+    "hour": 8,
+    "minute": 45
+  },
+  {
+    "id": "sat-vespers",
+    "category": "liturgy",
+    "badgeUk": "Субота · 18:00",
+    "badgeEn": "Saturday · 6:00 PM",
+    "uk": "Велика Вечірня",
+    "en": "Great Vespers",
+    "descUk": "Суботня вечірня молитва напередодні недільного дня.",
+    "descEn": "Saturday evening Great Vespers preparing for the Lord's Day.",
+    "weekday": 6,
+    "hour": 18,
+    "minute": 0
+  },
+  {
+    "id": "christmas-eve-2026",
+    "category": "feast",
+    "badgeUk": "24 грудня · 17:00",
+    "badgeEn": "Dec 24 · 5:00 PM",
+    "uk": "Святвечір: Велике Повечір’я з Литією",
+    "en": "Christmas Eve: Great Compline with Lytia",
+    "descUk": "Урочисте богослужіння Навечір’я Різдва Христового з колядками.",
+    "descEn": "Solemn Christmas Eve Vigil service with traditional Ukrainian carols.",
+    "fixedIso": "2026-12-24T17:00:00-08:00"
+  },
+  {
+    "id": "nativity-2026",
+    "category": "feast",
+    "badgeUk": "25 грудня · 10:00",
+    "badgeEn": "Dec 25 · 10:00 AM",
+    "uk": "Різдво Христове — Святкова Літургія",
+    "en": "Nativity of Our Lord — Festive Liturgy",
+    "descUk": "Христос Рождається! Святкова Різдвяна Божественна Літургія.",
+    "descEn": "Christ is Born! Festive Christmas Day Divine Liturgy.",
+    "fixedIso": "2026-12-25T10:00:00-08:00"
+  },
+  {
+    "id": "theophany-2027",
+    "category": "feast",
+    "badgeUk": "6 січня · 10:00",
+    "badgeEn": "Jan 6 · 10:00 AM",
+    "uk": "Богоявлення (Йордан) і Велике Водосвяття",
+    "en": "Theophany & Great Blessing of Water",
+    "descUk": "Святкова Літургія та Чин Великого Освятіння Води.",
+    "descEn": "Festive Divine Liturgy followed by the Great Blessing of Water.",
+    "fixedIso": "2027-01-06T10:00:00-08:00"
+  },
+  {
+    "id": "community-ministries",
+    "category": "community",
+    "badgeUk": "Щосуботи / Щонеділі",
+    "badgeEn": "Weekly Community",
+    "uk": "Школа «Рідне Слово», Хор «Svitlo» та Іконописна школа",
+    "en": "School 'RidneSlovo', Choir 'Svitlo' & Iconography School",
+    "descUk": "Зустрічі парафіяльних спільнот, молодіжної, жіночої та чоловічої груп собору.",
+    "descEn": "Meetings of parish ministries, youth, women's and men's groups at HEUCC.",
+    "weekday": 6,
+    "hour": 10,
+    "minute": 0
+  }
+]

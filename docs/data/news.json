@@ -1,0 +1,41 @@
+[
+  {
+    "id": "heucc-schedule",
+    "category": "announcement",
+    "pinned": true,
+    "dateUk": "Грудень 2026",
+    "dateEn": "December 2026",
+    "titleUk": "Літургійний розклад Собору Пресвятої Євхаристії",
+    "titleEn": "Holy Eucharist Cathedral Liturgical Schedule",
+    "bodyUk": "Дорогі віряни, Українська Греко-Католицька Церква вітає вас у Британській Колумбії! Неділя: 8:00 Утреня (англ.), 9:00 Літургія (англ.), 10:30 Літургія (укр.). Вт–Сб 8:45 Літургія; Сб 18:00 Велика Вечірня.",
+    "bodyEn": "Dear Parishioners, the Ukrainian Catholic Church welcomes you to British Columbia! Sundays: 8:00 AM Matins (EN), 9:00 AM Liturgy (EN), 10:30 AM Liturgy (UK). Tue–Sat 8:45 AM; Sat 6:00 PM Vespers.",
+    "pdfDriveUrl": "",
+    "externalUrl": "https://www.heucc.co/uk/bulletins"
+  },
+  {
+    "id": "heucc-reflections",
+    "category": "spiritual",
+    "pinned": false,
+    "dateUk": "9 грудня 2026",
+    "dateEn": "Dec 9, 2026",
+    "titleUk": "Серія духовних роздумів «Святість через Дар Слова»",
+    "titleEn": "Spiritual Reflections: 'Holiness through the Gift of the Word'",
+    "bodyUk": "Щодня на YouTube-каналі @HolyEucharistCathedral публікуються короткі духовні роздуми, Молебень Еммануїлу та прямі трансляції Божественних Літургій.",
+    "bodyEn": "Daily reflections, Emmanuel Moleben, and Divine Liturgy livestreams are published on our official YouTube channel @HolyEucharistCathedral.",
+    "pdfDriveUrl": "",
+    "externalUrl": "https://www.youtube.com/@HolyEucharistCathedral/streams"
+  },
+  {
+    "id": "heucc-ministries",
+    "category": "community",
+    "pinned": false,
+    "dateUk": "Життя парафії",
+    "dateEn": "Parish Life",
+    "titleUk": "Допомога новоприбулим, Школа «Рідне Слово» та Волонтерство",
+    "titleEn": "Newcomer Support, School 'RidneSlovo' & Volunteering",
+    "bodyUk": "Запрошуємо родини та новоприбулих українців до спільноти собору: Школа «Рідне Слово», хор «Svitlo», Вівтарна Дружина, Іконописна та художня школа, Жіноча та Чоловіча групи.",
+    "bodyEn": "We welcome families and newly arrived Ukrainians to join School 'RidneSlovo', Choir 'Svitlo', Altar Servers, Iconography & Art School, and Women's & Men's groups.",
+    "pdfDriveUrl": "",
+    "externalUrl": "https://www.heucc.co/uk/parish-life"
+  }
+]

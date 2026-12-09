@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Адмін-панель священника · Собор Пресвятої Євхаристії (HEUCC)</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    .admin-wrap { max-width: 1080px; margin: 36px auto; padding: 0 20px 80px; }
+    .form-grid { display: grid; gap: 12px; }
+    .form-row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .field label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-brand-primary); margin-bottom: 5px; }
+    .field input, .field textarea, .field select {
+      width: 100%; padding: 10px 12px; border-radius: 8px;
+      border: 1px solid var(--color-surface-border); background: var(--color-surface-background);
+      font-family: inherit; font-size: 14px; color: var(--color-text-primary);
+    }
+    .status-banner { padding: 12px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; margin-bottom: 18px; display: none; }
+    .status-banner.ok { display: block; background: #E3F3EA; color: #1B5E3A; border: 1px solid #B5DFC6; }
+    .status-banner.err { display: block; background: #FCE8E8; color: #A61D1D; border: 1px solid #F2BABA; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .item-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid var(--color-surface-border); border-radius: 8px; background: var(--color-surface-background); }
+    .btn-danger { background: #C83232; color: #fff; padding: 6px 12px; border-radius: 6px; border: 0; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .drive-box { border: 1px dashed var(--color-brand-accent); border-radius: 10px; padding: 14px; background: var(--color-brand-accent-muted); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="./index.html" class="brand" style="text-decoration:none;">
+        <span class="brand-badge" aria-hidden="true">☦</span>
+        <div>
+          <div class="brand-eyebrow">HEUCC · GITHUB CMS + GOOGLE DRIVE</div>
+          <div class="brand-title">Адмін-панель священнослужителя</div>
+        </div>
+      </a>
+      <div class="topbar-actions">
+        <a class="btn btn-outline-dark" href="./index.html">← На сайт собору</a>
+        <a class="btn btn-outline-dark" id="openDriveBtn" href="https://drive.google.com" target="_blank" rel="noreferrer">☁ Google Диск</a>
+        <button type="button" id="btnLogout" class="btn btn-navy" style="display:none;">Вийти</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+    <div id="statusBanner" class="status-banner"></div>
+
+    <!-- LOGIN CARD -->
+    <section id="loginView" class="card" style="max-width:560px;margin:30px auto;">
+      <div class="eyebrow">БЕЗПЕЧНА АВТОРИЗАЦІЯ GITHUB API</div>
+      <h1 style="font-family:var(--font-display);font-size:30px;color:var(--color-brand-primary);margin:8px 0;">Вхід у кабінет священника</h1>
+      <p class="muted">
+        Усі зміни публікуються напряму в репозиторій <code>LEO2008k/UGKC_Parish_Vancouver</code> (GitHub Pages оновлюється автоматично за ~25 секунд), а аудіофайли й PDF-бюлетені зберігаються на <strong>Google Диску</strong>.
+      </p>
+
+      <form id="loginForm" class="form-grid" style="margin-top:18px;">
+        <div class="field">
+          <label for="ghToken">GitHub Fine-Grained Personal Access Token</label>
+          <input id="ghToken" type="password" required autocomplete="off" placeholder="github_pat_..." />
+        </div>
+        <button type="submit" class="btn btn-navy" style="padding:12px;">Увійти в адмін-панель</button>
+      </form>
+
+      <div style="margin-top:20px;padding:14px;border-radius:8px;background:var(--color-surface-background);font-size:12px;color:var(--color-text-secondary);">
+        <strong>Як отримати токен за 30 секунд (1 раз):</strong>
+        <ol style="margin:6px 0 0 18px;padding:0;line-height:1.7;">
+          <li>Відкрийте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer" style="color:var(--color-brand-primary);font-weight:700;">GitHub → New fine-grained token</a>.</li>
+          <li>Repository access → <strong>Only select repositories</strong> → <code>UGKC_Parish_Vancouver</code>.</li>
+          <li>Repository permissions → <strong>Contents: Read and write</strong>.</li>
+          <li>Скопіюйте токен і вставте вище. Токен зберігається лише в <code>sessionStorage</code> вашої вкладки браузера й ніколи не потрапляє у Git.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ADMIN CONSOLE -->
+    <section id="consoleView" style="display:none;">
+      <div class="card" style="margin-bottom:20px;background:var(--color-brand-primary);color:#fff;">
+        <div class="section-row">
+          <div>
+            <div class="eyebrow" style="color:var(--color-brand-accent-light);">АВТОРИЗОВАНО · PUSH ACCESS VERIFIED</div>
+            <h1 id="adminUserTitle" style="font-family:var(--font-display);font-size:28px;margin:4px 0 0;">Кабінет духовенства HEUCC</h1>
+          </div>
+          <div class="card-links">
+            <button type="button" id="btnGoogleSignIn" class="btn btn-gold">☁ Підключити Google Диск (пряме завантаження)</button>
+            <button type="button" id="btnRefresh" class="btn btn-ghost">↻ Оновити дані</button>
+          </div>
+        </div>
+        <div id="gdriveAuthStatus" style="margin-top:10px;font-size:12px;color:rgba(255,255,255,0.85);"></div>
+      </div>
+
+      <div class="filter-pills" style="margin-bottom:20px;">
+        <button type="button" class="pill-btn active" data-tab="audio">🎵 Аудіо-молитви (Google Drive)</button>
+        <button type="button" class="pill-btn" data-tab="news">📰 Новини + PDF (Google Drive)</button>
+        <button type="button" class="pill-btn" data-tab="live">📺 YouTube Наживо</button>
+        <button type="button" class="pill-btn" data-tab="calendar">📅 Календар</button>
+        <button type="button" class="pill-btn" data-tab="drive">☁ Налаштування Google Диску</button>
+      </div>
+
+      <!-- TAB 1: AUDIO PRAYERS -->
+      <div id="tab-audio" class="tab-panel active">
+        <div class="two-col">
+          <form id="audioForm" class="card form-grid">
+            <h2 style="font-family:var(--font-display);color:var(--color-brand-primary);margin:0;">Додати аудіо-молитву / проповідь</h2>
+
+            <div class="drive-box form-grid">
+              <div class="field">
+                <label>Посилання на аудіофайл у Google Диску (.mp3 / .m4a / .wav)</label>
+                <input name="driveUrl" id="audioDriveUrl" placeholder="https://drive.google.com/file/d/.../view?usp=sharing" />
+              </div>
+              <div class="field">
+                <label>Або завантажте файл напряму на Google Диск (якщо підключено OAuth)</label>
+                <input type="file" id="audioDirectFile" accept=".mp3,.m4a,.wav,.ogg,.aac" />
+                <button type="button" id="btnUploadAudioDrive" class="btn btn-outline-dark" style="margin-top:8px;">☁ Завантажити на Google Диск</button>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label>Категорія</label>
+                <select name="category">
+                  <option value="morning">morning · Ранкові</option>
+                  <option value="evening">evening · Вечірні</option>
+                  <option value="rosary">rosary · Вервиця</option>
+                  <option value="akathist">akathist · Євхаристія / Акафіст</option>
+                  <option value="sermon">sermon · Проповідь</option>
+                  <option value="confession">confession · Сповідь</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Тривалість (напр. 12:30)</label>
+                <input name="duration" value="05:00" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field"><label>Назва УКР</label><input name="titleUk" required /></div>
+              <div class="field"><label>Title EN</label><input name="titleEn" required /></div>
+            </div>
+            <div class="form-row-2">
+              <div class="field"><label>Диктор / Священник УКР</label><input name="speakerUk" value="Духовенство Собору HEUCC" /></div>
+              <div class="field"><label>Speaker EN</label><input name="speakerEn" value="HEUCC Cathedral Clergy" /></div>
+            </div>
+            <div class="field"><label>Текст молитви (УКР)</label><textarea name="textUk" rows="4" required></textarea></div>
+            <div class="field"><label>Prayer Text (EN)</label><textarea name="textEn" rows="4" required></textarea></div>
+            <button type="submit" class="btn btn-navy">Опублікувати на GitHub Pages</button>
+          </form>
+
+          <div class="card">
+            <h2 style="font-family:var(--font-display);color:var(--color-brand-primary);margin-top:0;">Опубліковані аудіо-молитви</h2>
+            <div id="adminAudioList" class="feed-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: NEWS + PDF -->
+      <div id="tab-news" class="tab-panel">
+        <div class="two-col">
+          <form id="newsForm" class="card form-grid">
+            <h2 style="font-family:var(--font-display);color:var(--color-brand-primary);margin:0;">Опублікувати новину / PDF-бюлетень</h2>
+            <div class="form-row-2">
+              <div class="field"><label>Заголовок УКР</label><input name="titleUk" required /></div>
+              <div class="field"><label>Headline EN</label><input name="titleEn" required /></div>
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <label>Категорія</label>
+                <select name="category">
+                  <option value="announcement">Оголошення</option>
+                  <option value="spiritual">Духовне</option>
+                  <option value="community">Спільнота</option>
+                </select>
+              </div>
+              <div class="field"><label>Дата (напр. 14 грудня 2026)</label><input name="dateUk" required /></div>
+            </div>
+            <div class="field"><label>Текст УКР</label><textarea name="bodyUk" rows="4" required></textarea></div>
+            <div class="field"><label>Body EN</label><textarea name="bodyEn" rows="4" required></textarea></div>
+
+            <div class="drive-box form-grid">
+              <div class="field">
+                <label>PDF-бюлетень на Google Диску (посилання)</label>
+                <input name="pdfDriveUrl" id="newsPdfDriveUrl" placeholder="https://drive.google.com/file/d/.../view?usp=sharing" />
+              </div>
+              <div class="field">
+                <label>Або завантажте PDF напряму на Google Диск</label>
+                <input type="file" id="newsDirectPdf" accept=".pdf" />
+                <button type="button" id="btnUploadPdfDrive" class="btn btn-outline-dark" style="margin-top:8px;">☁ Завантажити PDF на Google Диск</button>
+              </div>
+            </div>
+            <div class="field"><label>Додаткове посилання (опціонально)</label><input name="externalUrl" placeholder="https://www.heucc.co/uk/bulletins" /></div>
+            <button type="submit" class="btn btn-navy">Опублікувати новину</button>
+          </form>
+
+          <div class="card">
+            <h2 style="font-family:var(--font-display);color:var(--color-brand-primary);margin-top:0;">Новини собору</h2>
+            <div id="adminNewsList" class="feed-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: YOUTUBE LIVESTREAM -->
+      <div id="tab-live" class="tab-panel">
+        <div class="two-col">
+          <form id="liveForm" class="card form-grid">
+            <h2 style="font-family:var(--font-display);color:var(--color-brand-primary);margin:0;">YouTube Live (@HolyEucharistCathedral)</h2>
+            <label style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:8px;background:var(--color-surface-background);font-weight:700;">
+              <input type="checkbox" name="isLive" id="liveIsLive" style="width:20px;height:20px;" />
+              <span>🔴 ЗАРАЗ НАЖИВО (показує червоний банер зверху сайту)</span>
+            </label>
+            <div class="field"><label>YouTube URL або Video ID активної трансляції</label><input name="liveVideoUrl" id="liveVideoUrl" required /></div>
+            <div class="field"><label>Назва трансляції УКР</label><input name="liveTitleUk" id="liveTitleUk" required /></div>
+            <div class="field"><label>Livestream Title EN</label><input name="liveTitleEn" id="liveTitleEn" required /></div>
+            <button type="submit" class="btn btn-navy">Зберегти статус трансляції</button>
+          </form>
+
+          <form id="archiveForm" class="card form-grid">
+            <h2 style="font-family:var(--font-display);color:var(--color-brand-primary);margin:0;">Додати відео в архів</h2>
+            <div class="field"><label>YouTube URL або Video ID</label><input name="videoUrl" required placeholder="https://www.youtube.com/watch?v=..." /></div>
+            <div class="field"><label>Назва УКР</label><input name="titleUk" required /></div>
+            <div class="field"><label>Title EN</label><input name="titleEn" required /></div>
+            <button type="submit" class="btn btn-gold">Додати в архів</button>
+            <div id="adminArchiveList" class="feed-list"></div>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB 4: CALENDAR -->
+      <div id="tab-calendar" class="tab-panel">
+        <div class="two-col">
+          <form id="calendarForm" class="card form-grid">
+            <h2 style="font-family:var(--font-display);color:var(--color-brand-primary);margin:0;">Додати богослужіння / свято</h2>
+            <div class="form-row-2">
+              <div class="field"><label>Назва УКР</label><input name="uk" required /></div>
+              <div class="field"><label>Title EN</label><input name="en" required /></div>
+            </div>
+            <div class="form-row-2">
+              <div class="field"><label>Час / дата підпис УКР</label><input name="badgeUk" required placeholder="19 грудня · 10:00" /></div>
+              <div class="field"><label>Time label EN</label><input name="badgeEn" required placeholder="Dec 19 · 10:00 AM" /></div>
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <label>Категорія</label>
+                <select name="category">
+                  <option value="feast">Велике свято</option>
+                  <option value="liturgy">Літургія</option>
+                  <option value="community">Спільнота</option>
+                </select>
+              </div>
+              <div class="field"><label>Точна дата й час (для .ics)</label><input name="fixedIso" type="datetime-local" required /></div>
+            </div>
+            <div class="field"><label>Опис УКР</label><textarea name="descUk" rows="2"></textarea></div>
+            <div class="field"><label>Description EN</label><textarea name="descEn" rows="2"></textarea></div>
+            <button type="submit" class="btn btn-navy">Додати в календар</button>
+          </form>
+
+          <div class="card">
+            <h2 style="font-family:var(--font-display);color:var(--color-brand-primary);margin-top:0;">Події в календарі</h2>
+            <div id="adminCalendarList" class="feed-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: GOOGLE DRIVE SETTINGS -->
+      <div id="tab-drive" class="tab-panel">
+        <div class="card" style="max-width:680px;">
+          <div class="eyebrow">GOOGLE DRIVE MULTIMEDIA STORAGE</div>
+          <h2 style="font-family:var(--font-display);color:var(--color-brand-primary);margin:6px 0 12px;">Налаштування сховища Google Диску</h2>
+          <p class="muted">
+            <strong>Найпростіший спосіб (працює одразу без налаштувань):</strong> створіть папку на Google Диску парафії (наприклад <em>HEUCC Media</em>), завантажуйте туди MP3/M4A або PDF, увімкніть <em>«Усі, хто має посилання → Можуть переглядати»</em> і вставляйте посилання у вкладках «Аудіо-молитви» чи «Новини».
+          </p>
+          <p class="muted">
+            <strong>Пряме завантаження з цієї сторінки (опціонально):</strong> вкажіть нижче Google Cloud OAuth 2.0 Client ID (Web Application, Authorized JavaScript Origin: <code>https://leo2008k.github.io</code>) та ID папки Google Диску — тоді кнопки «☁ Завантажити на Google Диск» самі завантажуватимуть файли та відкриватимуть доступ!
+          </p>
+
+          <form id="driveSettingsForm" class="form-grid" style="margin-top:16px;">
+            <div class="field">
+              <label>Посилання на папку Google Диску собору (зберігається в репозиторії)</label>
+              <input id="driveFolderUrlInput" placeholder="https://drive.google.com/drive/folders/..." />
+            </div>
+            <div class="field">
+              <label>Google OAuth Client ID (локально в браузері, для прямого аплоаду)</label>
+              <input id="googleClientIdInput" placeholder="1234567890-xxxx.apps.googleusercontent.com" />
+            </div>
+            <div class="field">
+              <label>Google Drive Folder ID (локально в браузері, куди завантажувати файли)</label>
+              <input id="googleFolderIdInput" placeholder="1AbCdEfGhIjKlMnOpQrStUvWxYz" />
+            </div>
+            <button type="submit" class="btn btn-navy">Зберегти налаштування Google Диску</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./admin.js"></script>
+</body>
+</html>

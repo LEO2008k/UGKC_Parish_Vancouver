@@ -32,11 +32,19 @@
       </nav>
 
       <div class="topbar-actions">
+        <a class="btn btn-outline-dark" href="./admin.html" data-uk="Адмін" data-en="Admin">Адмін</a>
         <a class="btn btn-gold" href="https://www.heucc.co/uk/donate" target="_blank" rel="noreferrer" data-uk="Пожертвувати" data-en="Donate">Пожертвувати</a>
         <button type="button" id="langToggle" class="btn btn-navy">УКР / ENG</button>
       </div>
     </div>
   </header>
+
+  <div id="liveBanner" style="display:none;background:#C83232;color:#fff;padding:12px 0;">
+    <div class="container section-row">
+      <strong id="liveBannerTitle">● LIVE — Собор Пресвятої Євхаристії</strong>
+      <a href="#youtube" class="btn" style="background:#fff;color:#C83232;" data-uk="Дивитися наживо" data-en="Watch Live">Дивитися наживо</a>
+    </div>
+  </div>
 
   <main id="top">
     <section class="hero">
@@ -123,6 +131,18 @@
             <h3 id="playerTitle" class="player-title">Ранкові молитви УГКЦ</h3>
             <p id="playerSpeaker" class="muted" style="margin-top:0;">Собор Пресвятої Євхаристії • HEUCC</p>
 
+            <div id="driveAudioWrap" style="display:none;margin:14px 0;">
+              <iframe
+                id="driveAudioFrame"
+                style="width:100%;height:78px;border:1px solid var(--color-surface-border);border-radius:10px;background:#fff;"
+                allow="autoplay"
+                title="Google Drive Audio Player"
+              ></iframe>
+              <div style="margin-top:6px;">
+                <a id="driveAudioDownload" href="#" target="_blank" rel="noreferrer" style="font-size:12px;font-weight:600;color:var(--color-brand-primary);" data-uk="⬇ Відкрити / завантажити з Google Drive" data-en="⬇ Open / Download from Google Drive">⬇ Відкрити / завантажити з Google Drive</a>
+              </div>
+            </div>
+
             <div class="player-controls">
               <button type="button" id="btnPlaySpeech" class="btn btn-navy" data-uk="▶ Слухати молитву" data-en="▶ Play Prayer">▶ Слухати молитву</button>
               <button type="button" id="btnStopSpeech" class="btn btn-outline-dark" data-uk="⏹ Стоп" data-en="⏹ Stop">⏹ Стоп</button>
@@ -138,8 +158,9 @@
             </div>
 
             <div class="prayer-text-box" id="playerText"></div>
-            <p class="muted" style="font-size:12px;margin-top:12px;" data-uk="Священнослужителі можуть завантажувати власні MP3/M4A записи через захищену адмін-панель (/admin) на Raspberry Pi." data-en="Clergy can upload custom MP3/M4A recordings via the hardened Admin Console (/admin) on Raspberry Pi.">
-              Священнослужителі можуть завантажувати власні MP3/M4A записи через захищену адмін-панель (/admin) на Raspberry Pi.
+            <p class="muted" style="font-size:12px;margin-top:12px;">
+              <span data-uk="Аудіофайли та PDF-бюлетені зберігаються на Google Drive і публікуються через" data-en="Audio files and PDF bulletins are hosted on Google Drive and published via">Аудіофайли та PDF-бюлетені зберігаються на Google Drive і публікуються через</span>
+              <a href="./admin.html" style="color:var(--color-brand-primary);font-weight:700;" data-uk="Адмін-панель священника →" data-en="Clergy Admin Console →">Адмін-панель священника →</a>
             </p>
           </div>
         </div>
@@ -246,11 +267,11 @@
             </div>
           </article>
           <article class="card app-card">
-            <div class="app-tag">Admin · Argon2id + HttpOnly</div>
-            <h3 data-uk="Адмінка священника" data-en="Clergy Admin">Адмінка священника</h3>
-            <p data-uk="Завантаження аудіо, новин, PDF-бюлетенів, YouTube Live та ролей доступу." data-en="Upload audio, news, PDF bulletins, YouTube Live & user roles.">Завантаження аудіо, новин, PDF-бюлетенів, YouTube Live та ролей доступу.</p>
+            <div class="app-tag">Admin · GitHub + Google Drive</div>
+            <h3 data-uk="Адмінка священника (GitHub Pages)" data-en="Clergy Admin (GitHub Pages)">Адмінка священника (GitHub Pages)</h3>
+            <p data-uk="Публікація новин, календаря, YouTube Live та аудіо/PDF із Google Drive прямо з браузера на GitHub." data-en="Publish news, calendar, YouTube Live, and Google Drive audio/PDFs directly on GitHub Pages.">Публікація новин, календаря, YouTube Live та аудіо/PDF із Google Drive прямо з браузера на GitHub.</p>
             <div class="card-links">
-              <a href="http://192.168.4.10/admin" target="_blank" rel="noreferrer">/admin</a>
+              <a href="./admin.html" data-uk="Відкрити Адмінку" data-en="Open Admin">Відкрити Адмінку</a>
               <a href="https://github.com/LEO2008k/UGKC_Parish_Vancouver/blob/main/SECURITY.md" target="_blank" rel="noreferrer">SECURITY</a>
             </div>
           </article>
