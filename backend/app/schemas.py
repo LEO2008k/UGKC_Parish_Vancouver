@@ -26,10 +26,15 @@ class LoginRequest(BaseModel):
 
 
 class RegisterRequest(BaseModel):
-    username: str = Field(min_length=3, max_length=64)
+    username: str = Field(min_length=3, max_length=64, pattern="^[A-Za-z0-9_.-]+$")
     email: str
     full_name: str = Field(min_length=2, max_length=120)
-    password: str = Field(min_length=6)
+    password: str = Field(min_length=10, max_length=128)
+
+
+class ChangePasswordRequest(BaseModel):
+    current_password: str
+    new_password: str = Field(min_length=10, max_length=128)
 
 
 class UserPublic(BaseModel):
@@ -41,10 +46,10 @@ class UserPublic(BaseModel):
 
 
 class UserCreate(BaseModel):
-    username: str = Field(min_length=3, max_length=64)
+    username: str = Field(min_length=3, max_length=64, pattern="^[A-Za-z0-9_.-]+$")
     email: str
     full_name: str
-    password: str = Field(min_length=6)
+    password: str = Field(min_length=10, max_length=128)
     role: str = Field(default="priest", pattern="^(admin|priest|member)$")
 
 

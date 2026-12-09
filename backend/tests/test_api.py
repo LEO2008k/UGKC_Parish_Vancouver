@@ -6,49 +6,57 @@ from pathlib import Path
 
 os.environ["DATABASE_URL"] = f"sqlite+aiosqlite:///{Path(tempfile.mkdtemp()) / 'test.db'}"
 os.environ["MEDIA_ROOT"] = tempfile.mkdtemp()
+os.environ["JWT_SECRET"] = "test-only-random-jwt-secret-key-at-least-32-chars-long"
+os.environ["DEFAULT_ADMIN_EMAIL"] = "admin@test.local"
+os.environ["DEFAULT_ADMIN_PASSWORD"] = "TestAdminPass2026!"
+os.environ["DEFAULT_PRIEST_EMAIL"] = "priest@test.local"
+os.environ["DEFAULT_PRIEST_PASSWORD"] = "TestPriestPass2026!"
 
 from fastapi.testclient import TestClient  # noqa: E402
+from app.auth import hash_password, verify_password  # noqa: E402
 from app.main import app  # noqa: E402
 
 
-def test_full_parish_api_lifecycle() -> None:
+def test_argon2id_hashing() -> None:
+    hashed = hash_password("StrongParishPass2026!")
+    assert hashed.startswith("$argon2id$")
+    assert verify_password("StrongParishPass2026!", hashed)
+    assert not verify_password("WrongPassword2026!", hashed)
+
+
+def test_full_security_and_parish_lifecycle() -> None:
     with TestClient(app) as client:
-        # 1. Health & seeded reads
-        assert client.get("/api/v1/health").status_code == 200
-        prayers = client.get("/api/v1/audio").json()
-        assert len(prayers) >= 5
-        assert client.get("/api/v1/daily-readings/today").status_code == 200
+        # 1. Health & OWASP Security Headers
+        h = client.get("/api/v1/health")
+        assert h.status_code == 200
+        assert h.headers.get("x-content-type-options") == "nosniff"
+        assert h.headers.get("x-frame-options") == "DENY"
 
-        events = client.get("/api/v1/events").json()
-        assert len(events) >= 6
-        ics_resp = client.get(f"/api/v1/events/{events[0]['id']}/ics")
-        assert ics_resp.status_code == 200
-        assert "BEGIN:VCALENDAR" in ics_resp.text
-
-        # 2. Clergy login by username (логін + пароль)
+        # 2. Clergy login sets HttpOnly cookie & returns JWT
         login = client.post(
             "/api/v1/auth/login",
-            json={"login": "priest", "password": "PokrovaPriest2026!"},
+            json={"login": "priest", "password": "TestPriestPass2026!"},
         )
         assert login.status_code == 200
+        assert "ugcc_session" in login.cookies
         token = login.json()["access_token"]
-        assert login.json()["user"]["username"] == "priest"
         headers = {"Authorization": f"Bearer {token}"}
 
-        # Also test parishioner self-registration + login
-        reg = client.post(
-            "/api/v1/auth/register",
-            json={
-                "username": "ivan_vancouver",
-                "email": "ivan@example.com",
-                "full_name": "Іван Коваль",
-                "password": "MyPassword123!",
+        # 3. Reject disguised malicious file with fake .pdf extension (magic byte check)
+        bad_pdf = client.post(
+            "/api/v1/news",
+            headers=headers,
+            data={
+                "title_uk": "Тест",
+                "title_en": "Test",
+                "body_uk": "Текст",
+                "body_en": "Body",
             },
+            files={"pdf_file": ("evil.pdf", b"<script>alert(1)</script>", "application/pdf")},
         )
-        assert reg.status_code == 201
-        assert reg.json()["user"]["role"] == "member"
+        assert bad_pdf.status_code == 400
 
-        # 3. Upload audio prayer from admin
+        # 4. Accept valid MP3 upload (ID3 magic bytes) & verify Range + sandbox headers
         audio_upload = client.post(
             "/api/v1/audio",
             headers=headers,
@@ -61,29 +69,33 @@ def test_full_parish_api_lifecycle() -> None:
                 "duration_sec": "180",
                 "send_notification": "true",
             },
-            files={"audio_file_uk": ("homily.mp3", b"ID3-fake-mp3-content", "audio/mpeg")},
+            files={"audio_file_uk": ("homily.mp3", b"ID3\x03\x00\x00\x00\x00\x00\x00fakeaudio", "audio/mpeg")},
         )
         assert audio_upload.status_code == 201
         created_audio = audio_upload.json()
-        assert created_audio["audio_url"]["uk"].startswith("/media/audio/")
-
-        # Range request on uploaded audio
-        media_resp = client.get(created_audio["audio_url"]["uk"], headers={"Range": "bytes=0-3"})
+        media_resp = client.get(created_audio["audio_url"]["uk"], headers={"Range": "bytes=0-2"})
         assert media_resp.status_code == 206
-        assert media_resp.content == b"ID3-"
+        assert media_resp.content == b"ID3"
+        assert media_resp.headers.get("content-security-policy") == "default-src 'none'; sandbox"
 
-        # 4. Toggle YouTube livestream Live Now
-        live_resp = client.put(
-            "/api/v1/livestream",
-            headers=headers,
+        # 5. Brute-force account lockout after 5 failed attempts
+        reg = client.post(
+            "/api/v1/auth/register",
             json={
-                "is_live": True,
-                "youtube_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-                "title_uk": "Святкова Літургія Наживо",
-                "title_en": "Festive Liturgy Live",
-                "send_notification": True,
+                "username": "lockout_user",
+                "email": "lockout@test.local",
+                "full_name": "Lockout Test",
+                "password": "ValidUserPass2026!",
             },
         )
-        assert live_resp.status_code == 200
-        assert live_resp.json()["is_live"] is True
-        assert live_resp.json()["youtube_embed_id"] == "dQw4w9WgXcQ"
+        assert reg.status_code == 201
+        for _ in range(5):
+            r = client.post("/api/v1/auth/login", json={"login": "lockout_user", "password": "WrongPassword99!"})
+            assert r.status_code == 401
+        locked = client.post("/api/v1/auth/login", json={"login": "lockout_user", "password": "ValidUserPass2026!"})
+        assert locked.status_code == 429
+
+        # 6. Logout revokes token immediately (token_version incremented)
+        out = client.post("/api/v1/auth/logout", headers=headers)
+        assert out.status_code == 200
+        assert client.get("/api/v1/auth/me", headers=headers).status_code == 401

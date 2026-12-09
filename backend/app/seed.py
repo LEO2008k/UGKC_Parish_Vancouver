@@ -22,48 +22,36 @@ async def seed_initial_data(db: AsyncSession) -> None:
     settings = get_settings()
     storage = MediaStorage()
 
-    # 1. Default Clergy, Admin & Parishioner users
-    existing_admin = (
-        await db.execute(select(User).where(User.email == settings.default_admin_email))
-    ).scalar_one_or_none()
-    if not existing_admin:
-        db.add(
-            User(
-                username="admin",
-                email=settings.default_admin_email,
-                full_name="Адміністратор Парафії Покрови",
-                role="admin",
-                password_hash=hash_password(settings.default_admin_password),
+    # 1. Bootstrap Clergy & Admin users ONLY when explicitly configured via .env (never hardcoded in repo)
+    if settings.default_admin_email and settings.default_admin_password:
+        existing_admin = (
+            await db.execute(select(User).where(User.email == settings.default_admin_email.lower()))
+        ).scalar_one_or_none()
+        if not existing_admin:
+            db.add(
+                User(
+                    username="admin",
+                    email=settings.default_admin_email.lower(),
+                    full_name="Адміністратор Парафії Покрови",
+                    role="admin",
+                    password_hash=hash_password(settings.default_admin_password),
+                )
             )
-        )
 
-    existing_priest = (
-        await db.execute(select(User).where(User.email == settings.default_priest_email))
-    ).scalar_one_or_none()
-    if not existing_priest:
-        db.add(
-            User(
-                username="priest",
-                email=settings.default_priest_email,
-                full_name="о. Настоятель (Holy Protection UGCC)",
-                role="priest",
-                password_hash=hash_password(settings.default_priest_password),
+    if settings.default_priest_email and settings.default_priest_password:
+        existing_priest = (
+            await db.execute(select(User).where(User.email == settings.default_priest_email.lower()))
+        ).scalar_one_or_none()
+        if not existing_priest:
+            db.add(
+                User(
+                    username="priest",
+                    email=settings.default_priest_email.lower(),
+                    full_name="о. Настоятель (Holy Protection UGCC)",
+                    role="priest",
+                    password_hash=hash_password(settings.default_priest_password),
+                )
             )
-        )
-
-    existing_member = (
-        await db.execute(select(User).where(User.username == "parishioner"))
-    ).scalar_one_or_none()
-    if not existing_member:
-        db.add(
-            User(
-                username="parishioner",
-                email="member@ugccvancouver.ca",
-                full_name="Парафіянин Ванкувера",
-                role="member",
-                password_hash=hash_password("Pokrova2026!"),
-            )
-        )
 
     # 2. Seed Audio Prayers (Amen-style Byzantine UGCC Prayer Library)
     prayer_count = (await db.execute(select(AudioPrayer))).scalars().first()
