@@ -106,8 +106,13 @@ export function apiUrl(path: string): string {
 }
 
 export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
+  const headers = new Headers(init?.headers || {});
+  headers.set("X-Requested-With", "XMLHttpRequest");
+
   const res = await fetch(apiUrl(path), {
     ...init,
+    headers,
+    credentials: "include",
     cache: "no-store",
   });
   if (!res.ok) {

@@ -1,0 +1,55 @@
+name: Build & Publish ARM64 Containers (GHCR)
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "backend/**"
+      - "web/**"
+      - "shared/**"
+      - ".github/workflows/containers.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-containers:
+    runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - service: backend
+            context: ./backend
+            dockerfile: ./backend/Containerfile
+          - service: web
+            context: ./web
+            dockerfile: ./web/Containerfile
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Log in to GitHub Container Registry (GHCR)
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push ARM64 image to GHCR
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          file: ${{ matrix.dockerfile }}
+          platforms: linux/arm64
+          push: true
+          tags: |
+            ghcr.io/leo2008k/ugcc_parish_vancouver/${{ matrix.service }}:latest
+            ghcr.io/leo2008k/ugcc_parish_vancouver/${{ matrix.service }}:${{ github.sha }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/LEO2008k/UGKC_Parish_Vancouver
+            org.opencontainers.image.description=Holy Eucharist Ukrainian Catholic Cathedral (HEUCC) — ${{ matrix.service }}
+            org.opencontainers.image.licenses=MIT

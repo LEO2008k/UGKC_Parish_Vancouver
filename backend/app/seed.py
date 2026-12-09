@@ -22,48 +22,36 @@ async def seed_initial_data(db: AsyncSession) -> None:
     settings = get_settings()
     storage = MediaStorage()
 
-    # 1. Default Clergy, Admin & Parishioner users
-    existing_admin = (
-        await db.execute(select(User).where(User.email == settings.default_admin_email))
-    ).scalar_one_or_none()
-    if not existing_admin:
-        db.add(
-            User(
-                username="admin",
-                email=settings.default_admin_email,
-                full_name="Адміністратор Парафії Покрови",
-                role="admin",
-                password_hash=hash_password(settings.default_admin_password),
+    # 1. Bootstrap Clergy & Admin users ONLY when explicitly configured via .env (never hardcoded in repo)
+    if settings.default_admin_email and settings.default_admin_password:
+        existing_admin = (
+            await db.execute(select(User).where(User.email == settings.default_admin_email.lower()))
+        ).scalar_one_or_none()
+        if not existing_admin:
+            db.add(
+                User(
+                    username="admin",
+                    email=settings.default_admin_email.lower(),
+                    full_name="Адміністратор Парафії Покрови",
+                    role="admin",
+                    password_hash=hash_password(settings.default_admin_password),
+                )
             )
-        )
 
-    existing_priest = (
-        await db.execute(select(User).where(User.email == settings.default_priest_email))
-    ).scalar_one_or_none()
-    if not existing_priest:
-        db.add(
-            User(
-                username="priest",
-                email=settings.default_priest_email,
-                full_name="о. Настоятель (Holy Protection UGCC)",
-                role="priest",
-                password_hash=hash_password(settings.default_priest_password),
+    if settings.default_priest_email and settings.default_priest_password:
+        existing_priest = (
+            await db.execute(select(User).where(User.email == settings.default_priest_email.lower()))
+        ).scalar_one_or_none()
+        if not existing_priest:
+            db.add(
+                User(
+                    username="priest",
+                    email=settings.default_priest_email.lower(),
+                    full_name="о. Настоятель (Holy Protection UGCC)",
+                    role="priest",
+                    password_hash=hash_password(settings.default_priest_password),
+                )
             )
-        )
-
-    existing_member = (
-        await db.execute(select(User).where(User.username == "parishioner"))
-    ).scalar_one_or_none()
-    if not existing_member:
-        db.add(
-            User(
-                username="parishioner",
-                email="member@ugccvancouver.ca",
-                full_name="Парафіянин Ванкувера",
-                role="member",
-                password_hash=hash_password("Pokrova2026!"),
-            )
-        )
 
     # 2. Seed Audio Prayers (Amen-style Byzantine UGCC Prayer Library)
     prayer_count = (await db.execute(select(AudioPrayer))).scalars().first()
@@ -261,25 +249,47 @@ async def seed_initial_data(db: AsyncSession) -> None:
 
         events = [
             ParishEvent(
-                title_uk="Божественна Літургія (Неділя)",
-                title_en="Sunday Divine Liturgy (English)",
-                description_uk="Недільна Божественна Літургія англійською мовою. Сповідь за 30 хв до початку.",
-                description_en="Sunday Divine Liturgy in English. Confessions heard 30 minutes prior.",
-                start_time=datetime(sun_date.year, sun_date.month, sun_date.day, 9, 0, tzinfo=pst),
-                end_time=datetime(sun_date.year, sun_date.month, sun_date.day, 10, 15, tzinfo=pst),
+                title_uk="Недільна Утреня (англійською)",
+                title_en="Sunday Matins (English)",
+                description_uk="Молитва Недільної Утрені у Соборі Пресвятої Євхаристії.",
+                description_en="Sunday Matins service at Holy Eucharist Ukrainian Catholic Cathedral.",
+                start_time=datetime(sun_date.year, sun_date.month, sun_date.day, 8, 0, tzinfo=pst),
+                end_time=datetime(sun_date.year, sun_date.month, sun_date.day, 8, 50, tzinfo=pst),
                 category="liturgy",
                 liturgical_language="ENG",
                 is_feast=False,
             ),
             ParishEvent(
-                title_uk="Божественна Літургія (Українською)",
+                title_uk="Божественна Літургія (англійською)",
+                title_en="Sunday Divine Liturgy (English)",
+                description_uk="Недільна Божественна Літургія англійською мовою з онлайн-трансляцією на YouTube @HolyEucharistCathedral.",
+                description_en="Sunday Divine Liturgy in English, streamed live on @HolyEucharistCathedral.",
+                start_time=datetime(sun_date.year, sun_date.month, sun_date.day, 9, 0, tzinfo=pst),
+                end_time=datetime(sun_date.year, sun_date.month, sun_date.day, 10, 10, tzinfo=pst),
+                category="liturgy",
+                liturgical_language="ENG",
+                is_feast=False,
+            ),
+            ParishEvent(
+                title_uk="Божественна Літургія (українською)",
                 title_en="Sunday Divine Liturgy (Ukrainian)",
-                description_uk="Урочиста недільна Божественна Літургія українською мовою. Після Літургії — кава та спілкування у парафіяльному залі.",
-                description_en="Solemn Sunday Divine Liturgy in Ukrainian, followed by coffee and fellowship in the parish hall.",
-                start_time=datetime(sun_date.year, sun_date.month, sun_date.day, 11, 0, tzinfo=pst),
-                end_time=datetime(sun_date.year, sun_date.month, sun_date.day, 12, 30, tzinfo=pst),
+                description_uk="Урочиста недільна Божественна Літургія українською мовою. Хор «Svitlo» та спільнота собору.",
+                description_en="Solemn Sunday Divine Liturgy in Ukrainian with Choir 'Svitlo' and fellowship.",
+                start_time=datetime(sun_date.year, sun_date.month, sun_date.day, 10, 30, tzinfo=pst),
+                end_time=datetime(sun_date.year, sun_date.month, sun_date.day, 12, 0, tzinfo=pst),
                 category="liturgy",
                 liturgical_language="UKR",
+                is_feast=False,
+            ),
+            ParishEvent(
+                title_uk="Велика Вечірня (Субота)",
+                title_en="Great Vespers (Saturday)",
+                description_uk="Суботня Велика Вечірня напередодні неділі о 18:00.",
+                description_en="Saturday evening Great Vespers at 6:00 PM.",
+                start_time=datetime(sun_date.year, sun_date.month, sun_date.day, 18, 0, tzinfo=pst) - timedelta(days=1),
+                end_time=datetime(sun_date.year, sun_date.month, sun_date.day, 19, 0, tzinfo=pst) - timedelta(days=1),
+                category="liturgy",
+                liturgical_language="UKR / ENG",
                 is_feast=False,
             ),
             ParishEvent(
@@ -351,81 +361,77 @@ async def seed_initial_data(db: AsyncSession) -> None:
         ]
         db.add_all(events)
 
-    # 5. Seed News Posts
+    # 5. Seed News Posts (HEUCC New Westminster)
     news_exists = (await db.execute(select(NewsPost))).scalars().first()
     if not news_exists:
         posts = [
             NewsPost(
-                title_uk="Розклад Різдвяних і Богоявленських богослужінь 2026–2027",
-                title_en="2026–2027 Nativity & Theophany Liturgical Schedule",
+                title_uk="Літургійний розклад Собору Пресвятої Євхаристії (HEUCC)",
+                title_en="Holy Eucharist Cathedral Weekly & Feast Liturgical Schedule",
                 body_uk=(
-                    "Дорогі парафіяни! Запрошуємо вас і ваші родини до спільної молитви на Різдво Христове "
-                    "та Богоявлення у нашому храмі Покрови Пресвятої Богородиці у Ванкувері.\n\n"
-                    "• 24 грудня, 17:00 — Велике Повечір’я з Литією\n"
-                    "• 25 грудня, 10:00 — Святкова Божественна Літургія\n"
-                    "• 1 січня, 10:00 — Літургія св. Василія Великого\n"
-                    "• 6 січня, 10:00 — Богоявлення та Велике Водосвяття\n\n"
-                    "Додавайте богослужіння до вашого календаря прямо у вкладці «Календар»."
+                    "Дорогі віряни! Українська Греко-Католицька Церква вітає вас у Британській Колумбії!\n\n"
+                    "• Неділя: 8:00 Утреня (англ.) · 9:00 Літургія (англ.) · 10:30 Літургія (укр.)\n"
+                    "• Щодня (Вт–Сб): 8:45 Божественна Літургія (укр./англ.)\n"
+                    "• Субота: 18:00 Велика Вечірня\n\n"
+                    "Адреса: 501 4th Avenue, New Westminster, BC V3L 1P3 · heucc.co/uk"
                 ),
                 body_en=(
-                    "Dear Parishioners! We warmly invite you and your families to join us in prayer for the "
-                    "Feasts of the Nativity and Theophany at Holy Protection UGCC in Vancouver.\n\n"
-                    "• Dec 24, 5:00 PM — Great Compline with Lytia\n"
-                    "• Dec 25, 10:00 AM — Festive Christmas Divine Liturgy\n"
-                    "• Jan 1, 10:00 AM — Liturgy of St. Basil the Great\n"
-                    "• Jan 6, 10:00 AM — Theophany & Great Blessing of Water\n\n"
-                    "You can export any service directly to your phone calendar from the Calendar tab."
+                    "Dear Parishioners! The Ukrainian Catholic Church welcomes you to British Columbia!\n\n"
+                    "• Sundays: 8:00 AM Matins (EN) · 9:00 AM Divine Liturgy (EN) · 10:30 AM Divine Liturgy (UK)\n"
+                    "• Daily (Tue–Sat): 8:45 AM Divine Liturgy (EN/UK)\n"
+                    "• Saturdays: 6:00 PM Great Vespers\n\n"
+                    "Address: 501 4th Avenue, New Westminster, BC V3L 1P3 · heucc.co"
                 ),
                 category="announcement",
                 pinned=True,
-                author_name="Канцелярія Парафії Покрови",
+                author_name="Канцелярія Собору Пресвятої Євхаристії",
             ),
             NewsPost(
-                title_uk="Запуск нового аудіо-молитовника та мобільної платформи парафії",
-                title_en="Launch of Our New Parish Audio Prayer Library & Platform",
+                title_uk="Прямі трансляції YouTube @HolyEucharistCathedral та духовні роздуми",
+                title_en="YouTube Livestreams @HolyEucharistCathedral & Daily Reflections",
                 body_uk=(
-                    "Відтепер на вебпорталі та у нативних застосунках для Apple і Android доступні "
-                    "аудіо-молитви УГКЦ, щоденні читання, розклад богослужінь і прямі трансляції YouTube. "
-                    "Священнослужителі можуть додавати нові аудіо-проповіді й оголошення напряму з адмін-панелі."
+                    "Долучайтеся щодня до Божественних Літургій, Молебнів та серії роздумів «Святість через Дар Слова» "
+                    "на офіційному YouTube-каналі нашого собору прямо у вкладці «Трансляції»."
                 ),
                 body_en=(
-                    "Our new parish web portal and native Apple & Android apps bring together UGCC audio prayers, "
-                    "daily readings, parish schedule, and YouTube live streams. Clergy can now publish audio homilies, "
-                    "bulletins, and announcements directly from the admin console."
+                    "Join us daily for Divine Liturgies, Emmanuel Molebens, and spiritual reflections on our official "
+                    "cathedral YouTube channel directly in the Live Streams tab."
                 ),
                 category="community",
                 pinned=False,
-                author_name="о. Настоятель",
+                author_name="Духовенство HEUCC",
             ),
             NewsPost(
-                title_uk="Збір допомоги для України та парафіяльні вареники",
-                title_en="Humanitarian Aid for Ukraine & Parish Perogy Supper",
+                title_uk="Життя парафії: Школа «Рідне Слово», Хор «Svitlo» та Іконописна школа",
+                title_en="Parish Life: School 'RidneSlovo', Choir 'Svitlo' & Iconography School",
                 body_uk=(
-                    "Щоп’ятниці у парафіяльній кухні волонтери готують домашні вареники та голубці. "
-                    "Усі зібрані кошти спрямовуються на гуманітарну підтримку родин в Україні. Дякуємо кожному за щедрість!"
+                    "Запрошуємо родини, молодь і дітей до участі в активних спільнотах собору: "
+                    "Школа «Рідне Слово», хор «Svitlo», вівтарна дружина, іконописна та художня школа, "
+                    "зустрічі жінок, чоловіча група та допомога новоприбулим."
                 ),
                 body_en=(
-                    "Every Friday volunteers gather in our parish kitchen to prepare homemade perogies and cabbage rolls. "
-                    "All proceeds support humanitarian relief for families in Ukraine. Thank you for your generosity!"
+                    "We warmly invite families, youth, and children to join our vibrant cathedral ministries: "
+                    "School 'RidneSlovo', Choir 'Svitlo', Altar Servers, Iconography & Art School, Women's & Men's Groups, "
+                    "and Newcomer Support."
                 ),
-                category="charity",
+                category="community",
                 pinned=False,
-                author_name="Сестрицтво Покрови",
+                author_name="Спільнота HEUCC",
             ),
         ]
         db.add_all(posts)
 
-    # 6. Seed Livestream Config + Archive
+    # 6. Seed Real @HolyEucharistCathedral Livestream Config + Real YouTube Archive
     live_cfg = (await db.execute(select(LivestreamConfig).where(LivestreamConfig.id == 1))).scalar_one_or_none()
     if not live_cfg:
         db.add(
             LivestreamConfig(
                 id=1,
                 is_live=False,
-                youtube_url="https://www.youtube.com/watch?v=jfKfPfyJRdk",
-                channel_url="https://www.youtube.com/@stmarysbc",
-                title_uk="Недільна Божественна Літургія — Парафія Покрови УГКЦ Ванкувер",
-                title_en="Sunday Divine Liturgy — Holy Protection UGCC Vancouver",
+                youtube_url="https://www.youtube.com/watch?v=ZjsTbgcUrQs",
+                channel_url="https://www.youtube.com/@HolyEucharistCathedral/streams",
+                title_uk="Божественна Літургія — Собор Пресвятої Євхаристії (HEUCC)",
+                title_en="Divine Liturgy — Holy Eucharist Ukrainian Catholic Cathedral",
             )
         )
 
@@ -435,16 +441,28 @@ async def seed_initial_data(db: AsyncSession) -> None:
         db.add_all(
             [
                 LivestreamArchive(
-                    title_uk="Божественна Літургія — Неділя перед Різдвом (Архів)",
-                    title_en="Divine Liturgy — Sunday Before the Nativity (Archive)",
-                    youtube_url="https://www.youtube.com/watch?v=jfKfPfyJRdk",
-                    recorded_at=now - timedelta(days=7),
+                    title_uk="Божественна Літургія / Divine Liturgy — 9 грудня",
+                    title_en="Divine Liturgy / Божественна Літургія — Dec 9",
+                    youtube_url="https://www.youtube.com/watch?v=ZjsTbgcUrQs",
+                    recorded_at=now,
                 ),
                 LivestreamArchive(
-                    title_uk="Молебень до Пресвятої Богородиці за мир в Україні",
-                    title_en="Moleben to the Mother of God for Peace in Ukraine",
-                    youtube_url="https://www.youtube.com/watch?v=5qap5aO4i9A",
-                    recorded_at=now - timedelta(days=14),
+                    title_uk="День 25 — Святість через Дар Слова",
+                    title_en="Day 25 — Holiness through the Gift of the Word",
+                    youtube_url="https://www.youtube.com/watch?v=-QxUk1F-Hg8",
+                    recorded_at=now - timedelta(hours=2),
+                ),
+                LivestreamArchive(
+                    title_uk="Молебень Еммануїлу / Emmanuel Moleben — 8 грудня",
+                    title_en="Emmanuel Moleben — Dec 8",
+                    youtube_url="https://www.youtube.com/watch?v=IUDv_anazNI",
+                    recorded_at=now - timedelta(days=1),
+                ),
+                LivestreamArchive(
+                    title_uk="Божественна Літургія / Divine Liturgy — 8 грудня",
+                    title_en="Divine Liturgy / Божественна Літургія — Dec 8",
+                    youtube_url="https://www.youtube.com/watch?v=t9cFdZSyXVo",
+                    recorded_at=now - timedelta(days=1, hours=4),
                 ),
             ]
         )

@@ -10,6 +10,7 @@ from fastapi.responses import FileResponse, StreamingResponse
 from app.config import get_settings
 from app.database import AsyncSessionLocal, init_db
 from app.routers import audio, auth, events, livestream, news, parish, readings
+from app.security import SecurityHeadersMiddleware
 from app.seed import seed_initial_data
 from app.storage import MediaStorage
 
@@ -25,18 +26,23 @@ async def lifespan(_: FastAPI):
 settings = get_settings()
 app = FastAPI(
     title=settings.app_name,
-    version="1.0.0",
-    description="Unified backend for Holy Protection UGCC Vancouver (Web, Clergy Admin, Apple SwiftUI, Android Compose)",
+    version="1.1.0",
+    description="Hardened backend for Holy Protection UGCC Vancouver (Argon2id, HttpOnly JWT, OWASP Headers)",
+    docs_url="/docs" if settings.enable_api_docs else None,
+    redoc_url="/redoc" if settings.enable_api_docs else None,
+    openapi_url="/openapi.json" if settings.enable_api_docs else None,
     lifespan=lifespan,
 )
 
-origins = [o.strip() for o in settings.cors_origins.split(",") if o.strip()] or ["*"]
+app.add_middleware(SecurityHeadersMiddleware)
+
+origins = [o.strip() for o in settings.cors_origins.split(",") if o.strip()]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
-    allow_credentials=False,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "X-Requested-With"],
 )
 
 app.include_router(auth.router)
@@ -53,25 +59,29 @@ async def health() -> dict:
     return {
         "status": "ok",
         "service": "ugcc-vancouver-backend",
+        "security": "argon2id+owasp-headers",
         "storage_backend": settings.storage_backend,
     }
 
 
 @app.get("/media/{object_key:path}", tags=["media"])
 async def serve_media(object_key: str, request: Request):
-    """Serve uploaded audio & PDF bulletins with HTTP Range support for mobile/web audio seeking."""
+    """Serve uploaded audio & PDF bulletins safely with HTTP Range support & strict sandboxing headers."""
     storage = MediaStorage()
     file_path = storage.resolve_local_file(object_key)
     file_size = file_path.stat().st_size
     content_type = mimetypes.guess_type(str(file_path))[0] or "application/octet-stream"
 
+    safe_headers = {
+        "Accept-Ranges": "bytes",
+        "Cache-Control": "public, max-age=86400",
+        "X-Content-Type-Options": "nosniff",
+        "Content-Security-Policy": "default-src 'none'; sandbox",
+    }
+
     range_header = request.headers.get("range")
     if not range_header:
-        return FileResponse(
-            path=file_path,
-            media_type=content_type,
-            headers={"Accept-Ranges": "bytes", "Cache-Control": "public, max-age=86400"},
-        )
+        return FileResponse(path=file_path, media_type=content_type, headers=safe_headers)
 
     try:
         units, rng = range_header.split("=", 1)
@@ -106,9 +116,8 @@ async def serve_media(object_key: str, request: Request):
         status_code=206,
         media_type=content_type,
         headers={
+            **safe_headers,
             "Content-Range": f"bytes {start}-{end}/{file_size}",
-            "Accept-Ranges": "bytes",
             "Content-Length": str(chunk_len),
-            "Cache-Control": "public, max-age=86400",
         },
     )

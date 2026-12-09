@@ -38,7 +38,7 @@ export function MiniPlayer() {
 
   return (
     <>
-      <div className="fixed bottom-16 left-0 right-0 z-40 border-t border-borderWarm bg-navy text-white shadow-xl md:bottom-0 md:left-64">
+      <div className="fixed bottom-16 left-0 right-0 z-40 border-t border-borderWarm bg-navy text-white shadow-xl md:bottom-0 md:left-72">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2.5">
           <button
             type="button"

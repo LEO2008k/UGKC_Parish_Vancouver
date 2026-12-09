@@ -18,11 +18,7 @@ export default function LoginPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const token = window.localStorage.getItem("ugcc_user_token") || window.localStorage.getItem("ugcc_admin_token");
-    if (!token) return;
-    apiFetch<AuthUser>("/api/v1/auth/me", { headers: { Authorization: `Bearer ${token}` } })
-      .then(setUser)
-      .catch(() => {});
+    apiFetch<AuthUser>("/api/v1/auth/me").then(setUser).catch(() => {});
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -39,19 +35,15 @@ export default function LoginPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
-      window.localStorage.setItem("ugcc_user_token", res.access_token);
-      if (res.user.role === "admin" || res.user.role === "priest") {
-        window.localStorage.setItem("ugcc_admin_token", res.access_token);
-      }
+      setPassword("");
       setUser(res.user);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Authentication failed");
     }
   };
 
-  const handleLogout = () => {
-    window.localStorage.removeItem("ugcc_user_token");
-    window.localStorage.removeItem("ugcc_admin_token");
+  const handleLogout = async () => {
+    await apiFetch("/api/v1/auth/logout", { method: "POST" }).catch(() => {});
     setUser(null);
   };
 
@@ -79,7 +71,7 @@ export default function LoginPage() {
             className="inline-flex items-center gap-2 rounded-full border border-borderWarm px-5 py-2.5 text-xs font-semibold text-navy"
           >
             <LogOut className="h-4 w-4" />
-            {t("Вийти", "Sign Out")}
+            {t("Вийти (відкликати сесію)", "Sign Out")}
           </button>
         </div>
       </div>
@@ -118,9 +110,9 @@ export default function LoginPage() {
             <input
               type="text"
               required
+              autoComplete="username"
               value={login}
               onChange={(e) => setLogin(e.target.value)}
-              placeholder="parishioner / priest / admin"
               className="mt-1 w-full rounded-xl border border-borderWarm bg-parchment px-3.5 py-2.5 text-sm"
             />
           </div>
@@ -128,12 +120,13 @@ export default function LoginPage() {
           <>
             <div>
               <label className="block text-xs font-semibold text-slate-600">
-                {t("Логін (username)", "Username")}
+                {t("Логін (латиниця/цифри)", "Username")}
               </label>
               <input
                 type="text"
                 required
                 minLength={3}
+                autoComplete="username"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 className="mt-1 w-full rounded-xl border border-borderWarm bg-parchment px-3.5 py-2.5 text-sm"
@@ -144,6 +137,7 @@ export default function LoginPage() {
               <input
                 type="email"
                 required
+                autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="mt-1 w-full rounded-xl border border-borderWarm bg-parchment px-3.5 py-2.5 text-sm"
@@ -156,6 +150,7 @@ export default function LoginPage() {
               <input
                 type="text"
                 required
+                autoComplete="name"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 className="mt-1 w-full rounded-xl border border-borderWarm bg-parchment px-3.5 py-2.5 text-sm"
@@ -166,12 +161,13 @@ export default function LoginPage() {
 
         <div>
           <label className="block text-xs font-semibold text-slate-600">
-            {t("Пароль", "Password")}
+            {t("Пароль (мін. 10 символів: велика, мала літера та цифра)", "Password (min 10 chars, upper/lower/digit)")}
           </label>
           <input
             type="password"
             required
-            minLength={6}
+            minLength={mode === "register" ? 10 : 1}
+            autoComplete={mode === "login" ? "current-password" : "new-password"}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             className="mt-1 w-full rounded-xl border border-borderWarm bg-parchment px-3.5 py-2.5 text-sm"

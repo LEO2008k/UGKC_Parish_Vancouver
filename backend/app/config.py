@@ -7,10 +7,22 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     app_name: str = "Holy Protection UGCC Vancouver Parish API"
+    environment: str = "development"  # development | production
     database_url: str = "sqlite+aiosqlite:///./parish.db"
-    jwt_secret: str = "change-me-in-production-ugcc-vancouver-2026"
+
+    # Security & JWT
+    jwt_secret: str = ""
     jwt_algorithm: str = "HS256"
-    jwt_expire_minutes: int = 60 * 24 * 7  # 7 days
+    jwt_expire_minutes: int = 60 * 8  # 8 hours (short-lived token with revocation via token_version)
+    cookie_name: str = "ugcc_session"
+    cookie_secure: bool = False  # Set true behind HTTPS / Cloudflare Tunnel
+    enable_api_docs: bool = True
+
+    # Rate limiting & lockout
+    login_max_attempts: int = 5
+    login_window_seconds: int = 900  # 15 minutes
+    max_audio_upload_mb: int = 50
+    max_pdf_upload_mb: int = 15
 
     # Media storage: "local" (Podman volume) or "s3" (MinIO / Cloudflare R2)
     storage_backend: str = "local"
@@ -25,13 +37,13 @@ class Settings(BaseSettings):
     s3_region: str = "auto"
     s3_public_url: str | None = None
 
-    # Default clergy accounts seeded on first boot
-    default_admin_email: str = "admin@ugccvancouver.ca"
-    default_admin_password: str = "PokrovaAdmin2026!"
-    default_priest_email: str = "priest@ugccvancouver.ca"
-    default_priest_password: str = "PokrovaPriest2026!"
+    # Bootstrap clergy accounts (ONLY seeded when explicitly set via .env; never hardcoded in public repo)
+    default_admin_email: str = ""
+    default_admin_password: str = ""
+    default_priest_email: str = ""
+    default_priest_password: str = ""
 
-    cors_origins: str = "*"
+    cors_origins: str = "http://192.168.4.10,http://localhost:3000,https://leo2008k.github.io"
 
     @property
     def media_path(self) -> Path:

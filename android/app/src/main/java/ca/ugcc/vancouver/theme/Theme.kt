@@ -9,31 +9,31 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 object ParishColors {
-    val BrandPrimary = Color(0xFF132C52) // #132C52
-    val BrandPrimaryDark = Color(0xFF0B1D38) // #0B1D38
-    val BrandPrimaryLight = Color(0xFF24477A) // #24477A
-    val BrandAccent = Color(0xFFC89B3C) // #C89B3C
-    val BrandAccentLight = Color(0xFFE3C275) // #E3C275
-    val BrandAccentMuted = Color(0xFFF5ECD4) // #F5ECD4
-    val SurfaceBackground = Color(0xFFFAF8F4) // #FAF8F4
+    val BrandPrimary = Color(0xFF2B5672) // #2B5672
+    val BrandPrimaryDark = Color(0xFF1B394D) // #1B394D
+    val BrandPrimaryLight = Color(0xFF3E6F8E) // #3E6F8E
+    val BrandAccent = Color(0xFFB8924A) // #B8924A
+    val BrandAccentLight = Color(0xFFD4B475) // #D4B475
+    val BrandAccentMuted = Color(0xFFF3ECD9) // #F3ECD9
+    val SurfaceBackground = Color(0xFFF7F5EE) // #F7F5EE
     val SurfaceCard = Color(0xFFFFFFFF) // #FFFFFF
-    val SurfaceElevated = Color(0xFFF2EDE3) // #F2EDE3
-    val SurfaceBorder = Color(0xFFE5DEC9) // #E5DEC9
-    val SurfaceDarkBackground = Color(0xFF0E1726) // #0E1726
-    val SurfaceDarkCard = Color(0xFF162238) // #162238
-    val SurfaceDarkBorder = Color(0xFF253654) // #253654
-    val TextPrimary = Color(0xFF182230) // #182230
-    val TextSecondary = Color(0xFF4E5B6E) // #4E5B6E
-    val TextMuted = Color(0xFF7A8699) // #7A8699
+    val SurfaceElevated = Color(0xFFEFECE2) // #EFECE2
+    val SurfaceBorder = Color(0xFFDDD8CB) // #DDD8CB
+    val SurfaceDarkBackground = Color(0xFF14222D) // #14222D
+    val SurfaceDarkCard = Color(0xFF1C2E3C) // #1C2E3C
+    val SurfaceDarkBorder = Color(0xFF2D4658) // #2D4658
+    val TextPrimary = Color(0xFF202020) // #202020
+    val TextSecondary = Color(0xFF616057) // #616057
+    val TextMuted = Color(0xFF8F8F8F) // #8F8F8F
     val TextOnPrimary = Color(0xFFFFFFFF) // #FFFFFF
-    val TextOnAccent = Color(0xFF132C52) // #132C52
-    val TextDarkPrimary = Color(0xFFF5F3EE) // #F5F3EE
-    val TextDarkSecondary = Color(0xFFB3BFD0) // #B3BFD0
-    val SemanticLive = Color(0xFFC62828) // #C62828
-    val SemanticSuccess = Color(0xFF1E7B4E) // #1E7B4E
-    val SemanticWarning = Color(0xFFB7791F) // #B7791F
-    val SemanticFastStrict = Color(0xFF7A2E6E) // #7A2E6E
-    val SemanticFastNoMeat = Color(0xFF2E6F7A) // #2E6F7A
+    val TextOnAccent = Color(0xFF1B394D) // #1B394D
+    val TextDarkPrimary = Color(0xFFF7F5EE) // #F7F5EE
+    val TextDarkSecondary = Color(0xFFC4CFD6) // #C4CFD6
+    val SemanticLive = Color(0xFFC83232) // #C83232
+    val SemanticSuccess = Color(0xFF246B4A) // #246B4A
+    val SemanticWarning = Color(0xFFB57B24) // #B57B24
+    val SemanticFastStrict = Color(0xFF6E3562) // #6E3562
+    val SemanticFastNoMeat = Color(0xFF2B5672) // #2B5672
 }
 
 object ParishSpacing {
@@ -45,9 +45,9 @@ object ParishSpacing {
 }
 
 object ParishRadius {
-    val Sm = 8.dp
-    val Md = 14.dp
-    val Lg = 20.dp
+    val Sm = 4.dp
+    val Md = 10.dp
+    val Lg = 16.dp
     val Pill = 999.dp
 }
 

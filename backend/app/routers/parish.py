@@ -16,49 +16,49 @@ router = APIRouter(prefix="/api/v1", tags=["parish"])
 async def get_parish_info() -> dict:
     return {
         "name": {
-            "uk": "Парафія Покрови Пресвятої Богородиці УГКЦ • Ванкувер",
-            "en": "Holy Protection of the Mother of God UGCC • Vancouver",
+            "uk": "Собор Пресвятої Євхаристії, УГКЦ • Нью-Вестмінстер",
+            "en": "Holy Eucharist Ukrainian Catholic Cathedral • New Westminster",
         },
         "eparchy": {
-            "uk": "Нью-Вестмінстерська єпархія УГКЦ (Канада)",
-            "en": "Ukrainian Catholic Eparchy of New Westminster (Canada)",
+            "uk": "Нью-Вестмінстерська єпархія УГКЦ (Британська Колумбія, Канада)",
+            "en": "Ukrainian Catholic Eparchy of New Westminster (British Columbia, Canada)",
         },
-        "address": "550 W 14th Ave, Vancouver, BC V5Z 1P6, Canada",
-        "phone": "+1 (604) 879-5830",
-        "email": "office@stmarysbc.com",
-        "website": "https://stmarysbc.com",
+        "address": "501 4th Avenue, New Westminster, BC V3L 1P3, Canada",
+        "phone": "+1 (604) 522-7711",
+        "email": "cathedral.nwe@gmail.com",
+        "website": "https://www.heucc.co/uk",
         "office_hours": {
-            "uk": "Вт–Пт: 9:30 – 15:30 • Сповідь за 30 хв до кожної Літургії",
-            "en": "Tue–Fri: 9:30 AM – 3:30 PM • Confessions 30 min before every Liturgy",
+            "uk": "Неділя: 8:00 Утреня (EN), 9:00 Літургія (EN), 10:30 Літургія (UK) · Вт–Сб 8:45 · Сб 18:00 Вечірня",
+            "en": "Sun: 8:00 AM Matins (EN), 9:00 AM Liturgy (EN), 10:30 AM Liturgy (UK) · Tue–Sat 8:45 AM · Sat 6:00 PM Vespers",
         },
-        "donation_url": "https://stmarysbc.com",
+        "donation_url": "https://www.heucc.co/uk/donate",
         "sacraments": [
             {
                 "title": {"uk": "Свята Сповідь", "en": "Confession / Reconciliation"},
                 "details": {
-                    "uk": "За 30 хвилин до недільних і святкових Літургій або за домовленістю зі священником.",
-                    "en": "30 minutes prior to Sunday and Feast Day Liturgies, or by appointment with the pastor.",
+                    "uk": "За 30 хвилин до недільних і святкових Літургій або за домовленістю з духовенством собору.",
+                    "en": "30 minutes prior to Sunday and Feast Day Liturgies, or by appointment with cathedral clergy.",
                 },
             },
             {
-                "title": {"uk": "Хрещення та Миропомазання", "en": "Baptism & Chrismation"},
+                "title": {"uk": "Школа «Рідне Слово» та Іконописна школа", "en": "School 'RidneSlovo' & Iconography School"},
                 "details": {
-                    "uk": "Зверніться до канцелярії парафії принаймні за 4 тижні для підготовчої зустрічі.",
-                    "en": "Please contact the parish office at least 4 weeks in advance for preparation.",
+                    "uk": "Українська парафіяльна школа, хор «Svitlo», вівтарна дружина, молодіжна, жіноча та чоловіча спільноти.",
+                    "en": "Ukrainian parish school, Choir 'Svitlo', altar servers, young adult, women's and men's groups.",
                 },
             },
             {
-                "title": {"uk": "Вінчання (Подружжя)", "en": "Holy Matrimony"},
+                "title": {"uk": "Хрещення та Вінчання", "en": "Baptism & Holy Matrimony"},
                 "details": {
-                    "uk": "Реєстрація та курс передшлюбної підготовки за 6 місяців до дати вінчання.",
-                    "en": "Please contact the parish office at least 6 months prior for marriage preparation.",
+                    "uk": "Зверніться до канцелярії собору: +1 (604) 522-7711 або cathedral.nwe@gmail.com.",
+                    "en": "Please contact the cathedral office at +1 (604) 522-7711 or cathedral.nwe@gmail.com.",
                 },
             },
             {
-                "title": {"uk": "Єлеопомазання та відвідини хворих", "en": "Anointing of the Sick"},
+                "title": {"uk": "Допомога новоприбулим і волонтерство", "en": "Newcomer Support & Volunteering"},
                 "details": {
-                    "uk": "Повідомте настоятеля у разі госпіталізації чи потреби Святого Причастя вдома.",
-                    "en": "Please notify the pastor if a family member is hospitalized or needs Holy Communion at home.",
+                    "uk": "Собор підтримує новоприбулих українців у Британській Колумбії та організовує гуманітарну допомогу.",
+                    "en": "The cathedral supports newly arrived Ukrainians in British Columbia and coordinates community outreach.",
                 },
             },
         ],

@@ -4,32 +4,48 @@
 
   const SCHEDULE = [
     {
-      date: "2026-12-24T17:00:00-08:00",
-      uk: "Святвечір: Велике Повечір’я з Литією",
-      en: "Christmas Eve: Great Compline with Lytia",
-      descUk: "Урочисте богослужіння Навечір’я Різдва з колядками.",
-      descEn: "Solemn Christmas Eve Vigil service with Ukrainian carols.",
+      timeLabelUk: "Неділя · 8:00",
+      timeLabelEn: "Sunday · 8:00 AM",
+      uk: "Недільна Утреня (англійською)",
+      en: "Sunday Matins (English)",
+      descUk: "Собор Пресвятої Євхаристії, 501 4th Ave, New Westminster.",
+      descEn: "Holy Eucharist Cathedral, 501 4th Ave, New Westminster.",
+      dayOffset: 0,
+      hour: 8,
+      minute: 0,
     },
     {
-      date: "2026-12-25T10:00:00-08:00",
-      uk: "Різдво Христове — Святкова Літургія",
-      en: "Nativity of Our Lord — Festive Liturgy",
-      descUk: "Святкова Різдвяна Літургія та спільна коляда.",
-      descEn: "Festive Christmas Day Divine Liturgy and parish caroling.",
+      timeLabelUk: "Неділя · 9:00",
+      timeLabelEn: "Sunday · 9:00 AM",
+      uk: "Божественна Літургія (англійською)",
+      en: "Divine Liturgy (English)",
+      descUk: "Недільна Божественна Літургія англійською мовою з онлайн-трансляцією на YouTube.",
+      descEn: "Sunday Divine Liturgy in English with YouTube livestream.",
+      dayOffset: 0,
+      hour: 9,
+      minute: 0,
     },
     {
-      date: "2027-01-01T10:00:00-08:00",
-      uk: "Св. Василія Великого та Новий Рік",
-      en: "St. Basil the Great & New Year Liturgy",
-      descUk: "Божественна Літургія св. Василія Великого та молебень.",
-      descEn: "Divine Liturgy of St. Basil the Great and Thanksgiving Moleben.",
+      timeLabelUk: "Неділя · 10:30",
+      timeLabelEn: "Sunday · 10:30 AM",
+      uk: "Божественна Літургія (українською)",
+      en: "Divine Liturgy (Ukrainian)",
+      descUk: "Урочиста недільна Літургія українською мовою. Хор «Svitlo» та спілкування парафії.",
+      descEn: "Solemn Sunday Divine Liturgy in Ukrainian with Choir 'Svitlo' and fellowship.",
+      dayOffset: 0,
+      hour: 10,
+      minute: 30,
     },
     {
-      date: "2027-01-06T10:00:00-08:00",
-      uk: "Богоявлення (Йордан) і Велике Водосвяття",
-      en: "Theophany & Great Blessing of Water",
-      descUk: "Святкова Літургія та Чин Великого Освятіння Води.",
-      descEn: "Festive Divine Liturgy followed by the Great Blessing of Water.",
+      timeLabelUk: "Вт–Сб · 8:45 | Сб · 18:00",
+      timeLabelEn: "Tue–Sat · 8:45 AM | Sat · 6:00 PM",
+      uk: "Щоденна Літургія та Велика Вечірня",
+      en: "Daily Liturgy & Great Vespers",
+      descUk: "Щоденна Літургія (укр./англ.) о 8:45 та суботня Велика Вечірня о 18:00.",
+      descEn: "Daily Divine Liturgy (EN/UK) at 8:45 AM and Saturday Great Vespers at 6:00 PM.",
+      dayOffset: 6,
+      hour: 18,
+      minute: 0,
     },
   ];
 
@@ -41,20 +57,27 @@
     renderSchedule();
   }
 
+  function nextWeekdayDate(weekday, hour, minute) {
+    const now = new Date();
+    const diff = (weekday - now.getDay() + 7) % 7 || 7;
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff, hour, minute, 0);
+    return d;
+  }
+
   function downloadICS(item) {
-    const start = new Date(item.date);
-    const end = new Date(start.getTime() + 90 * 60000);
+    const start = nextWeekdayDate(item.dayOffset, item.hour, item.minute);
+    const end = new Date(start.getTime() + 75 * 60000);
     const fmt = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
     const content = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      "PRODID:-//Holy Protection UGCC Vancouver//GitHub Pages//EN",
+      "PRODID:-//Holy Eucharist Cathedral HEUCC//GitHub Pages//EN",
       "BEGIN:VEVENT",
       `DTSTART:${fmt(start)}`,
       `DTEND:${fmt(end)}`,
       `SUMMARY:${item.uk} / ${item.en}`,
       `DESCRIPTION:${item.descUk}`,
-      "LOCATION:Holy Protection UGCC, 550 W 14th Ave, Vancouver, BC",
+      "LOCATION:Holy Eucharist Ukrainian Catholic Cathedral, 501 4th Avenue, New Westminster, BC V3L 1P3",
       "END:VEVENT",
       "END:VCALENDAR",
     ].join("\r\n");
@@ -63,7 +86,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "ugcc-vancouver-service.ics";
+    a.download = "heucc-service.ics";
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -73,18 +96,11 @@
     if (!container) return;
     container.innerHTML = "";
     SCHEDULE.forEach((item) => {
-      const dt = new Date(item.date);
       const card = document.createElement("article");
       card.className = "schedule-item";
       card.innerHTML = `
         <div>
-          <span class="app-tag">${dt.toLocaleString(lang === "uk" ? "uk-UA" : "en-CA", {
-            month: "short",
-            day: "numeric",
-            year: "numeric",
-            hour: "2-digit",
-            minute: "2-digit",
-          })}</span>
+          <span class="app-tag">${lang === "uk" ? item.timeLabelUk : item.timeLabelEn}</span>
           <h3>${lang === "uk" ? item.uk : item.en}</h3>
           <p class="muted">${lang === "uk" ? item.descUk : item.descEn}</p>
         </div>
@@ -133,7 +149,7 @@
         relEl.innerHTML = releases
           .map((rel) => {
             const assets = (rel.assets || [])
-              .map((a) => `<a href="${a.browser_download_url}" style="margin-right:10px;color:#132C52;font-weight:700;">⬇ ${a.name}</a>`)
+              .map((a) => `<a href="${a.browser_download_url}" style="margin-right:10px;color:#2B5672;font-weight:700;">⬇ ${a.name}</a>`)
               .join("");
             return `
               <div class="feed-item">
@@ -146,9 +162,9 @@
           })
           .join("");
       } else {
-        relEl.innerHTML = `<a class="feed-item" href="https://github.com/${REPO}/releases" target="_blank" rel="noreferrer">
-          <strong>v1.0.0 — Initial Ecosystem (main + apple-app + android-app)</strong>
-          <small>${lang === "uk" ? "Опублікуйте GitHub Release або скачайте артефакти зі збірок GitHub Actions (APK / SwiftUI)" : "Publish a GitHub Release or download build artifacts from GitHub Actions"}</small>
+        relEl.innerHTML = `<a class="feed-item" href="https://github.com/${REPO}/actions" target="_blank" rel="noreferrer">
+          <strong>HEUCC v2.0 — GitHub Actions CI Builds (ARM64 Containers, Android APK, Apple SwiftUI)</strong>
+          <small>${lang === "uk" ? "Усі нові збірки та теги автоматично публікуються через GitHub Actions" : "All new builds and tagged releases publish automatically via GitHub Actions"}</small>
         </a>`;
       }
     } catch {
