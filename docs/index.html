@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Собор Пресвятої Євхаристії, УГКЦ • Нью-Вестмінстер (HEUCC) — Застосунки</title>
-  <meta name="description" content="Офіційний портал екосистеми застосунків Собору Пресвятої Євхаристії УГКЦ (HEUCC, Нью-Вестмінстер, BC): Web, Адмінка, Apple SwiftUI, Android Compose, YouTube Live та GHCR Podman бекенд." />
+  <title>Собор Пресвятої Євхаристії, УГКЦ • Нью-Вестмінстер (HEUCC)</title>
+  <meta name="description" content="Портал Собору Пресвятої Євхаристії УГКЦ (HEUCC, Нью-Вестмінстер, BC): календар богослужінь (.ics), новини, аудіо-молитви, інструкція як молитися на Вервиці, YouTube Live та застосунки Apple і Android." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -14,59 +14,189 @@
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <div class="brand">
+      <a href="#top" class="brand" style="text-decoration:none;">
         <span class="brand-badge" aria-hidden="true">☦</span>
         <div>
           <div class="brand-eyebrow">HEUCC · NEW WESTMINSTER, BC</div>
           <div class="brand-title" data-uk="Собор Пресвятої Євхаристії, УГКЦ" data-en="Holy Eucharist Ukrainian Catholic Cathedral">Собор Пресвятої Євхаристії, УГКЦ</div>
         </div>
-      </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#calendar" data-uk="Календар" data-en="Calendar">Календар</a>
+        <a href="#news" data-uk="Новини" data-en="News">Новини</a>
+        <a href="#audio" data-uk="Аудіо-молитви" data-en="Audio Prayers">Аудіо-молитви</a>
+        <a href="#rosary" data-uk="Вервиця" data-en="Rosary">Вервиця</a>
+        <a href="#youtube" data-uk="Трансляції" data-en="Live">Трансляції</a>
+        <a href="#apps" data-uk="Застосунки" data-en="Apps">Застосунки</a>
+      </nav>
+
       <div class="topbar-actions">
-        <a class="btn btn-outline-dark" href="https://www.heucc.co/uk" target="_blank" rel="noreferrer">heucc.co</a>
-        <a class="btn btn-outline-dark" href="https://www.youtube.com/@HolyEucharistCathedral/streams" target="_blank" rel="noreferrer">YouTube Live</a>
         <a class="btn btn-gold" href="https://www.heucc.co/uk/donate" target="_blank" rel="noreferrer" data-uk="Пожертвувати" data-en="Donate">Пожертвувати</a>
         <button type="button" id="langToggle" class="btn btn-navy">УКР / ENG</button>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="top">
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="pill" data-uk="Офіційна цифрова екосистема HEUCC · 4 нативні клієнти" data-en="Official HEUCC Digital Ecosystem · 4 Native Clients">Офіційна цифрова екосистема HEUCC · 4 нативні клієнти</span>
-          <h1 data-uk="Собор Пресвятої Євхаристії, УГКЦ — Нью-Вестмінстер" data-en="Holy Eucharist Ukrainian Catholic Cathedral — New Westminster">Собор Пресвятої Євхаристії, УГКЦ — Нью-Вестмінстер</h1>
-          <p class="hero-lead" data-uk="HEUCC — це спільнота віри, що ґрунтується на любові до Бога. Аудіо-молитви УГКЦ, прямі трансляції YouTube @HolyEucharistCathedral, літургійний розклад собору, бюлетені та захищений кабінет священнослужителя." data-en="HEUCC is a community of faith rooted in the love of God. UGCC audio prayers, YouTube live streams from @HolyEucharistCathedral, cathedral liturgical schedule, bulletins, and a hardened clergy admin console.">
-            HEUCC — це спільнота віри, що ґрунтується на любові до Бога. Аудіо-молитви УГКЦ, прямі трансляції YouTube @HolyEucharistCathedral, літургійний розклад собору, бюлетені та захищений кабінет священнослужителя.
+          <span class="pill" data-uk="Собор Пресвятої Євхаристії · 501 4th Ave, New Westminster" data-en="Holy Eucharist Cathedral · 501 4th Ave, New Westminster">Собор Пресвятої Євхаристії · 501 4th Ave, New Westminster</span>
+          <h1 data-uk="Спільнота віри, молитви та Божої благодаті" data-en="A Community of Faith, Prayer & God's Grace">Спільнота віри, молитви та Божої благодаті</h1>
+          <p class="hero-lead" data-uk="HEUCC — це спільнота віри, що ґрунтується на любові до Бога. Тут зібрано літургійний календар (.ics), новини собору, аудіо-молитви УГКЦ, інтерактивну інструкцію Вервиці, YouTube-трансляції @HolyEucharistCathedral та нативні застосунки." data-en="HEUCC is a community of faith rooted in the love of God. Explore our liturgical calendar (.ics), cathedral news, UGCC audio prayers, interactive Rosary guide, @HolyEucharistCathedral YouTube streams, and native apps.">
+            HEUCC — це спільнота віри, що ґрунтується на любові до Бога. Тут зібрано літургійний календар (.ics), новини собору, аудіо-молитви УГКЦ, інтерактивну інструкцію Вервиці, YouTube-трансляції @HolyEucharistCathedral та нативні застосунки.
           </p>
           <div class="hero-cta">
-            <a class="btn btn-gold" href="#apps" data-uk="Застосунки" data-en="Applications">Застосунки</a>
-            <a class="btn btn-ghost" href="#youtube" data-uk="Трансляції YouTube" data-en="YouTube Streams">Трансляції YouTube</a>
-            <a class="btn btn-ghost" href="#branches" data-uk="Оновлення iOS / Android" data-en="iOS / Android Updates">Оновлення iOS / Android</a>
-            <a class="btn btn-ghost" href="http://192.168.4.10" target="_blank" rel="noreferrer" data-uk="Портал (Pi LAN)" data-en="Pi LAN Portal">Портал (Pi LAN)</a>
+            <a class="btn btn-gold" href="#audio" data-uk="Слухати молитви" data-en="Listen to Prayers">Слухати молитви</a>
+            <a class="btn btn-ghost" href="#rosary" data-uk="Як молитися на Вервиці" data-en="How to Pray the Rosary">Як молитися на Вервиці</a>
+            <a class="btn btn-ghost" href="#calendar" data-uk="Календар богослужінь" data-en="Liturgical Calendar">Календар богослужінь</a>
+            <a class="btn btn-ghost" href="#youtube" data-uk="YouTube Наживо" data-en="YouTube Live">YouTube Наживо</a>
           </div>
         </div>
 
         <div class="card hero-card">
-          <div class="eyebrow" data-uk="ДИЗАЙН-СИСТЕМА HEUCC" data-en="HEUCC DESIGN SYSTEM">ДИЗАЙН-СИСТЕМА HEUCC</div>
-          <h2 data-uk="Спільна палітра собору" data-en="Unified Cathedral Palette">Спільна палітра собору</h2>
-          <p class="muted" data-uk="Натхненна сайтом heucc.co/uk: автоматично генерується у CSS, SwiftUI (Colors.swift) та Jetpack Compose (Theme.kt)." data-en="Inspired by heucc.co/uk: automatically generated into CSS, SwiftUI (Colors.swift), and Jetpack Compose (Theme.kt).">
-            Натхненна сайтом heucc.co/uk: автоматично генерується у CSS, SwiftUI (Colors.swift) та Jetpack Compose (Theme.kt).
-          </p>
-          <div class="swatches">
-            <div class="swatch"><span style="background:#2B5672"></span><code>#2B5672</code><small>Cathedral Slate</small></div>
-            <div class="swatch"><span style="background:#F7F5EE;border:1px solid #DDD8CB"></span><code>#F7F5EE</code><small>Alabaster</small></div>
-            <div class="swatch"><span style="background:#B8924A"></span><code>#B8924A</code><small>Cathedral Gold</small></div>
-          </div>
+          <div class="eyebrow" data-uk="ЩОТИЖНЕВИЙ РОЗКЛАД · HEUCC" data-en="WEEKLY SCHEDULE · HEUCC">ЩОТИЖНЕВИЙ РОЗКЛАД · HEUCC</div>
+          <h2 data-uk="Богослужіння у Соборі" data-en="Cathedral Liturgies">Богослужіння у Соборі</h2>
+          <ul class="mini-schedule">
+            <li><strong>08:00</strong> <span data-uk="Неділя — Утреня (англ.)" data-en="Sunday — Matins (EN)">Неділя — Утреня (англ.)</span></li>
+            <li><strong>09:00</strong> <span data-uk="Неділя — Божественна Літургія (англ.)" data-en="Sunday — Divine Liturgy (EN)">Неділя — Божественна Літургія (англ.)</span></li>
+            <li><strong>10:30</strong> <span data-uk="Неділя — Божественна Літургія (укр.)" data-en="Sunday — Divine Liturgy (UK)">Неділя — Божественна Літургія (укр.)</span></li>
+            <li><strong>08:45</strong> <span data-uk="Вт–Сб — Щоденна Літургія (укр./англ.)" data-en="Tue–Sat — Daily Liturgy (UK/EN)">Вт–Сб — Щоденна Літургія (укр./англ.)</span></li>
+            <li><strong>18:00</strong> <span data-uk="Субота — Велика Вечірня" data-en="Saturday — Great Vespers">Субота — Велика Вечірня</span></li>
+          </ul>
           <div class="status-box">
             <span class="dot"></span>
-            <span data-uk="Збірка ARM64 у GitHub Actions → GHCR · Argon2id + OWASP" data-en="Built on GitHub Actions ARM64 → GHCR · Argon2id + OWASP">Збірка ARM64 у GitHub Actions → GHCR · Argon2id + OWASP</span>
+            <span>501 4th Ave, New Westminster · +1 (604) 522-7711</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- YOUTUBE LIVE & ARCHIVE FROM @HolyEucharistCathedral -->
+    <!-- 1. CALENDAR SECTION -->
+    <section id="calendar" class="section">
+      <div class="container">
+        <div class="section-head section-row">
+          <div>
+            <span class="eyebrow" data-uk="ЛІТУРГІЙНИЙ КАЛЕНДАР · ЕКСПОРТ .ICS" data-en="LITURGICAL CALENDAR · .ICS EXPORT">ЛІТУРГІЙНИЙ КАЛЕНДАР · ЕКСПОРТ .ICS</span>
+            <h2 data-uk="Календар богослужінь і свят" data-en="Cathedral Calendar & Feasts">Календар богослужінь і свят</h2>
+          </div>
+          <div id="calendarFilters" class="filter-pills"></div>
+        </div>
+        <div id="calendarGrid" class="schedule-grid"></div>
+      </div>
+    </section>
+
+    <!-- 2. NEWS & BULLETINS SECTION -->
+    <section id="news" class="section section-alt">
+      <div class="container">
+        <div class="section-head section-row">
+          <div>
+            <span class="eyebrow" data-uk="ВІСНИК СОБОРУ ПРЕСВЯТОЇ ЄВХАРИСТІЇ" data-en="HOLY EUCHARIST CATHEDRAL BULLETIN">ВІСНИК СОБОРУ ПРЕСВЯТОЇ ЄВХАРИСТІЇ</span>
+            <h2 data-uk="Новини парафії та оголошення" data-en="Parish News & Announcements">Новини парафії та оголошення</h2>
+          </div>
+          <div class="card-links">
+            <div id="newsFilters" class="filter-pills"></div>
+            <a class="btn btn-outline-dark" href="https://www.heucc.co/uk/bulletins" target="_blank" rel="noreferrer" data-uk="PDF-Бюлетені (heucc.co)" data-en="PDF Bulletins (heucc.co)">PDF-Бюлетені (heucc.co)</a>
+          </div>
+        </div>
+        <div id="newsGrid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- 3. AUDIO PRAYERS SECTION -->
+    <section id="audio" class="section">
+      <div class="container">
+        <div class="section-head section-row">
+          <div>
+            <span class="eyebrow" data-uk="ДУХОВНИЙ АУДІОПЛЕЄР УГКЦ · У СТИЛІ AMEN" data-en="UGCC AUDIO PRAYER LIBRARY · AMEN STYLE">ДУХОВНИЙ АУДІОПЛЕЄР УГКЦ · У СТИЛІ AMEN</span>
+            <h2 data-uk="Аудіо-молитви та молитовник" data-en="Audio Prayers & Prayer Book">Аудіо-молитви та молитовник</h2>
+          </div>
+          <div id="audioFilters" class="filter-pills"></div>
+        </div>
+
+        <div class="two-col audio-layout">
+          <div id="audioList" class="feed-list" style="margin-top:0;"></div>
+
+          <div class="card player-card">
+            <div class="eyebrow" id="playerCategory">MORNING</div>
+            <h3 id="playerTitle" class="player-title">Ранкові молитви УГКЦ</h3>
+            <p id="playerSpeaker" class="muted" style="margin-top:0;">Собор Пресвятої Євхаристії • HEUCC</p>
+
+            <div class="player-controls">
+              <button type="button" id="btnPlaySpeech" class="btn btn-navy" data-uk="▶ Слухати молитву" data-en="▶ Play Prayer">▶ Слухати молитву</button>
+              <button type="button" id="btnStopSpeech" class="btn btn-outline-dark" data-uk="⏹ Стоп" data-en="⏹ Stop">⏹ Стоп</button>
+              <button type="button" id="btnChime" class="btn btn-outline-dark" data-uk="🔔 Тихий дзвін" data-en="🔔 Bell Chime">🔔 Тихий дзвін</button>
+            </div>
+
+            <div class="sleep-row">
+              <span class="muted" data-uk="🌙 Таймер сну:" data-en="🌙 Sleep timer:">🌙 Таймер сну:</span>
+              <button type="button" class="pill-btn" data-sleep="15">15 хв</button>
+              <button type="button" class="pill-btn" data-sleep="30">30 хв</button>
+              <button type="button" class="pill-btn" data-sleep="60">60 хв</button>
+              <span id="sleepStatus" class="sleep-badge"></span>
+            </div>
+
+            <div class="prayer-text-box" id="playerText"></div>
+            <p class="muted" style="font-size:12px;margin-top:12px;" data-uk="Священнослужителі можуть завантажувати власні MP3/M4A записи через захищену адмін-панель (/admin) на Raspberry Pi." data-en="Clergy can upload custom MP3/M4A recordings via the hardened Admin Console (/admin) on Raspberry Pi.">
+              Священнослужителі можуть завантажувати власні MP3/M4A записи через захищену адмін-панель (/admin) на Raspberry Pi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE ROSARY GUIDE SECTION -->
+    <section id="rosary" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-uk="ПОКРОКОВА ІНСТРУКЦІЯ УГКЦ" data-en="UGCC STEP-BY-STEP GUIDE">ПОКРОКОВА ІНСТРУКЦІЯ УГКЦ</span>
+          <h2 data-uk="Як молитися на Вервиці" data-en="How to Pray the Holy Rosary">Як молитися на Вервиці</h2>
+          <p class="muted" data-uk="Повна покрокова схема молитви на Вервиці, усі 4 цикли Таїнств (автоматично обрано сьогоднішній день) та інтерактивний лічильник намистин." data-en="Complete step-by-step Rosary structure, all 4 Mystery cycles (today's mysteries selected automatically), and an interactive bead-by-bead counter.">
+            Повна покрокова схема молитви на Вервиці, усі 4 цикли Таїнств (автоматично обрано сьогоднішній день) та інтерактивний лічильник намистин.
+          </p>
+        </div>
+
+        <div id="rosarySteps" class="steps-grid"></div>
+
+        <div class="card" style="margin-top:24px;">
+          <div class="section-row" style="margin-bottom:14px;">
+            <div>
+              <div class="eyebrow" data-uk="ІНТЕРАКТИВНИЙ ЛІЧИЛЬНИК НАМИСТИН" data-en="INTERACTIVE BEAD TRACKER">ІНТЕРАКТИВНИЙ ЛІЧИЛЬНИК НАМИСТИН</div>
+              <h3 style="font-family:var(--font-display);font-size:26px;color:var(--color-brand-primary);margin:4px 0 0;" data-uk="Моліться десяток за десятком" data-en="Pray Decade by Decade">Моліться десяток за десятком</h3>
+            </div>
+            <button type="button" id="rosaryReset" class="btn btn-outline-dark" data-uk="↺ Почати спочатку" data-en="↺ Reset">↺ Почати спочатку</button>
+          </div>
+
+          <div id="mysteryTabs" class="grid-4" style="margin-bottom:16px;"></div>
+          <div id="decadePills" class="filter-pills" style="margin-bottom:16px;"></div>
+
+          <div class="rosary-stage">
+            <div class="section-row">
+              <div>
+                <div id="rosaryDecadeMeta" class="eyebrow"></div>
+                <h4 id="rosaryMysteryTitle" style="font-family:var(--font-display);font-size:24px;color:var(--color-brand-primary);margin:4px 0;"></h4>
+              </div>
+              <span id="rosaryFruit" class="app-tag"></span>
+            </div>
+
+            <div id="rosaryBeads" class="beads-row"></div>
+
+            <div class="prayer-text-box" style="background:#fff;margin-top:16px;">
+              <div id="rosaryBeadLabel" class="eyebrow" style="margin-bottom:8px;"></div>
+              <div id="rosaryBeadText" style="white-space:pre-line;"></div>
+            </div>
+
+            <div class="section-row" style="margin-top:16px;">
+              <button type="button" id="rosaryNextBead" class="btn btn-navy" data-uk="Наступна намистина →" data-en="Next Bead →">Наступна намистина →</button>
+              <span id="rosaryProgress" class="muted"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. YOUTUBE LIVE & ARCHIVE -->
     <section id="youtube" class="section">
       <div class="container">
         <div class="section-head">
@@ -77,6 +207,7 @@
           <div class="card" style="padding:14px;">
             <div class="video-wrap">
               <iframe
+                id="ytFrame"
                 src="https://www.youtube.com/embed/ZjsTbgcUrQs?rel=0"
                 title="Holy Eucharist Ukrainian Catholic Cathedral Divine Liturgy"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -87,23 +218,7 @@
           <div class="card">
             <div class="eyebrow" data-uk="ОФІЦІЙНИЙ YOUTUBE-КАНАЛ" data-en="OFFICIAL YOUTUBE CHANNEL">ОФІЦІЙНИЙ YOUTUBE-КАНАЛ</div>
             <h3 style="font-family:var(--font-display);font-size:26px;color:var(--color-brand-primary);margin:8px 0 10px;" data-uk="Собор Пресвятої Євхаристії наживо" data-en="Holy Eucharist Cathedral Live">Собор Пресвятої Євхаристії наживо</h3>
-            <p class="muted" data-uk="Усі недільні та щоденні Божественні Літургії, Молебні й духовні роздуми транслюються напряму з каналу @HolyEucharistCathedral і доступні в усіх 4 застосунках." data-en="All Sunday and daily Divine Liturgies, Molebens, and spiritual reflections stream directly from @HolyEucharistCathedral across all 4 apps.">
-              Усі недільні та щоденні Божественні Літургії, Молебні й духовні роздуми транслюються напряму з каналу @HolyEucharistCathedral і доступні в усіх 4 застосунках.
-            </p>
-            <div class="feed-list">
-              <a class="feed-item" href="https://www.youtube.com/watch?v=ZjsTbgcUrQs" target="_blank" rel="noreferrer">
-                <strong>Divine Liturgy / Божественна Літургія</strong>
-                <small>@HolyEucharistCathedral · YouTube</small>
-              </a>
-              <a class="feed-item" href="https://www.youtube.com/watch?v=IUDv_anazNI" target="_blank" rel="noreferrer">
-                <strong>Emmanuel Moleben / Молебень</strong>
-                <small>@HolyEucharistCathedral · YouTube</small>
-              </a>
-              <a class="feed-item" href="https://www.youtube.com/watch?v=-QxUk1F-Hg8" target="_blank" rel="noreferrer">
-                <strong>Святість через Дар Слова — Духовні роздуми</strong>
-                <small>@HolyEucharistCathedral · YouTube</small>
-              </a>
-            </div>
+            <div class="feed-list" id="ytArchiveList"></div>
             <div class="card-links" style="margin-top:16px;">
               <a class="btn btn-navy" href="https://www.youtube.com/@HolyEucharistCathedral/streams" target="_blank" rel="noreferrer" data-uk="Усі трансляції на YouTube" data-en="All YouTube Streams">Усі трансляції на YouTube</a>
             </div>
@@ -112,57 +227,46 @@
       </div>
     </section>
 
-    <!-- APPS CATALOG -->
+    <!-- 6. APPS & GITHUB BRANCHES -->
     <section id="apps" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow" data-uk="ЕКОСИСТЕМА ЗАСТОСУНКІВ" data-en="APPLICATIONS CATALOG">ЕКОСИСТЕМА ЗАСТОСУНКІВ</span>
-          <h2 data-uk="4 незалежні клієнти + хмарна збірка на GitHub" data-en="4 Native Clients + GitHub Actions Builds">4 незалежні клієнти + хмарна збірка на GitHub</h2>
+          <span class="eyebrow" data-uk="ЕКОСИСТЕМА ЗАСТОСУНКІВ ТА ГІЛКИ GITHUB" data-en="APPS ECOSYSTEM & GITHUB BRANCHES">ЕКОСИСТЕМА ЗАСТОСУНКІВ ТА ГІЛКИ GITHUB</span>
+          <h2 data-uk="Apple, Android, Web, Адмінка та GHCR Podman" data-en="Apple, Android, Web, Admin & GHCR Podman">Apple, Android, Web, Адмінка та GHCR Podman</h2>
         </div>
 
-        <div class="grid-4">
+        <div class="grid-4" style="margin-bottom:24px;">
           <article class="card app-card">
             <div class="app-tag">Web · Next.js 15.5</div>
             <h3 data-uk="Клієнтський вебпортал" data-en="Client Web Portal">Клієнтський вебпортал</h3>
-            <p data-uk="Світлий дизайн у стилі heucc.co/uk: розклад собору, аудіо-молитовник з таймером сну, YouTube Live, календар .ics та оголошення." data-en="Editorial design inspired by heucc.co/uk: cathedral schedule, audio prayer library with sleep timer, YouTube Live, .ics calendar & parish news.">
-              Світлий дизайн у стилі heucc.co/uk: розклад собору, аудіо-молитовник з таймером сну, YouTube Live, календар .ics та оголошення.
-            </p>
+            <p data-uk="Повний портал собору з живим PostgreSQL-бекендом і потоковим аудіо." data-en="Full cathedral portal backed by PostgreSQL & streaming audio.">Повний портал собору з живим PostgreSQL-бекендом і потоковим аудіо.</p>
             <div class="card-links">
-              <a href="http://192.168.4.10" target="_blank" rel="noreferrer" data-uk="Відкрити на Pi" data-en="Open on Pi">Відкрити на Pi</a>
-              <a href="https://github.com/LEO2008k/UGKC_Parish_Vancouver/tree/main/web" target="_blank" rel="noreferrer">GHCR / Code</a>
+              <a href="http://192.168.4.10" target="_blank" rel="noreferrer">Pi LAN</a>
+              <a href="https://github.com/LEO2008k/UGKC_Parish_Vancouver/tree/main/web" target="_blank" rel="noreferrer">Code</a>
             </div>
           </article>
-
           <article class="card app-card">
             <div class="app-tag">Admin · Argon2id + HttpOnly</div>
-            <h3 data-uk="Адмін-панель священника" data-en="Clergy Admin Console">Адмін-панель священника</h3>
-            <p data-uk="Захищений вхід по логіну й паролю, завантаження аудіо (.mp3/.m4a) з перевіркою magic bytes, PDF-бюлетені, YouTube Live та керування акаунтами." data-en="Hardened login/password auth, drag-and-drop audio upload with magic-byte validation, PDF bulletins, YouTube Live toggle & user roles.">
-              Захищений вхід по логіну й паролю, завантаження аудіо (.mp3/.m4a) з перевіркою magic bytes, PDF-бюлетені, YouTube Live та керування акаунтами.
-            </p>
+            <h3 data-uk="Адмінка священника" data-en="Clergy Admin">Адмінка священника</h3>
+            <p data-uk="Завантаження аудіо, новин, PDF-бюлетенів, YouTube Live та ролей доступу." data-en="Upload audio, news, PDF bulletins, YouTube Live & user roles.">Завантаження аудіо, новин, PDF-бюлетенів, YouTube Live та ролей доступу.</p>
             <div class="card-links">
-              <a href="http://192.168.4.10/admin" target="_blank" rel="noreferrer" data-uk="Увійти (/admin)" data-en="Open /admin">Увійти (/admin)</a>
-              <a href="https://github.com/LEO2008k/UGKC_Parish_Vancouver/blob/main/SECURITY.md" target="_blank" rel="noreferrer">SECURITY.md</a>
+              <a href="http://192.168.4.10/admin" target="_blank" rel="noreferrer">/admin</a>
+              <a href="https://github.com/LEO2008k/UGKC_Parish_Vancouver/blob/main/SECURITY.md" target="_blank" rel="noreferrer">SECURITY</a>
             </div>
           </article>
-
           <article class="card app-card">
             <div class="app-tag">Apple · branch: apple-app</div>
-            <h3 data-uk="iPhone, iPad та Mac" data-en="Apple (iPhone, iPad, Mac)">iPhone, iPad та Mac</h3>
-            <p data-uk="Нативний Swift + SwiftUI: фонове аудіо AVFoundation / Lock Screen / CarPlay, NavigationSplitView для iPad і Mac, офлайн-кеш і вхід по паролю." data-en="Native Swift + SwiftUI: background AVFoundation / Lock Screen / CarPlay audio, iPad/Mac NavigationSplitView, offline cache & login.">
-              Нативний Swift + SwiftUI: фонове аудіо AVFoundation / Lock Screen / CarPlay, NavigationSplitView для iPad і Mac, офлайн-кеш і вхід по паролю.
-            </p>
+            <h3 data-uk="iPhone, iPad, Mac" data-en="Apple (iPhone, iPad, Mac)">iPhone, iPad, Mac</h3>
+            <p data-uk="Нативний Swift + SwiftUI: фонове аудіо, Lock Screen, CarPlay, офлайн-кеш." data-en="Native Swift + SwiftUI: background audio, Lock Screen, CarPlay, offline cache.">Нативний Swift + SwiftUI: фонове аудіо, Lock Screen, CarPlay, офлайн-кеш.</p>
             <div class="card-links">
               <a href="https://github.com/LEO2008k/UGKC_Parish_Vancouver/tree/apple-app/ios" target="_blank" rel="noreferrer">apple-app</a>
               <a href="https://github.com/LEO2008k/UGKC_Parish_Vancouver/actions/workflows/apple-build.yml" target="_blank" rel="noreferrer">CI macOS</a>
             </div>
           </article>
-
           <article class="card app-card">
             <div class="app-tag">Android · branch: android-app</div>
             <h3 data-uk="Android телефони й планшети" data-en="Android Phones & Tablets">Android телефони й планшети</h3>
-            <p data-uk="Нативний Kotlin + Jetpack Compose (Material 3): Media3 ExoPlayer, адаптивний NavigationRail на планшетах та автозбірка APK у GitHub Actions." data-en="Native Kotlin + Jetpack Compose (Material 3): Media3 ExoPlayer, adaptive tablet NavigationRail & automated APK builds in GitHub Actions.">
-              Нативний Kotlin + Jetpack Compose (Material 3): Media3 ExoPlayer, адаптивний NavigationRail на планшетах та автозбірка APK у GitHub Actions.
-            </p>
+            <p data-uk="Нативний Kotlin + Compose: Media3 ExoPlayer, планшетний режим та авто-APK." data-en="Native Kotlin + Compose: Media3 ExoPlayer, tablet mode & automated APK.">Нативний Kotlin + Compose: Media3 ExoPlayer, планшетний режим та авто-APK.</p>
             <div class="card-links">
               <a href="https://github.com/LEO2008k/UGKC_Parish_Vancouver/tree/android-app/android" target="_blank" rel="noreferrer">android-app</a>
               <a href="https://github.com/LEO2008k/UGKC_Parish_Vancouver/actions/workflows/android-build.yml" target="_blank" rel="noreferrer">APK Builds</a>
@@ -170,70 +274,22 @@
           </article>
         </div>
 
-        <div class="card backend-banner">
-          <div>
-            <div class="app-tag">CI/CD · GitHub Actions ARM64 → GHCR → Podman (Zero Build on Pi)</div>
-            <h3 data-uk="Усі контейнери збираються на GitHub, а Raspberry Pi лише завантажує образи" data-en="All Containers Built on GitHub Actions; Raspberry Pi Only Pulls Images">Усі контейнери збираються на GitHub, а Raspberry Pi лише завантажує образи</h3>
-            <p class="muted" data-uk="ghcr.io/leo2008k/ugcc_parish_vancouver/backend:latest та web:latest автоматично збираються на ubuntu-24.04-arm. На Raspberry Pi достатньо виконати podman-compose pull." data-en="ghcr.io/leo2008k/ugcc_parish_vancouver/backend:latest and web:latest build natively on ubuntu-24.04-arm. Raspberry Pi only runs podman-compose pull.">
-              ghcr.io/leo2008k/ugcc_parish_vancouver/backend:latest та web:latest автоматично збираються на ubuntu-24.04-arm. На Raspberry Pi достатньо виконати podman-compose pull.
-            </p>
-          </div>
-          <div class="card-links">
-            <a class="btn btn-navy" href="https://github.com/LEO2008k/UGKC_Parish_Vancouver/actions/workflows/containers.yml" target="_blank" rel="noreferrer">GHCR Pipeline</a>
-            <a class="btn btn-outline-dark" href="https://github.com/LEO2008k/UGKC_Parish_Vancouver/tree/main/deploy/podman" target="_blank" rel="noreferrer">Podman Compose</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CATHEDRAL LITURGICAL SCHEDULE -->
-    <section id="schedule" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow" data-uk="РОЗКЛАД БОГОСЛУЖІНЬ · 501 4TH AVE" data-en="LITURGICAL SCHEDULE · 501 4TH AVE">РОЗКЛАД БОГОСЛУЖІНЬ · 501 4TH AVE</span>
-          <h2 data-uk="Літургійний розклад Собору Пресвятої Євхаристії" data-en="Holy Eucharist Cathedral Schedule">Літургійний розклад Собору Пресвятої Євхаристії</h2>
-        </div>
-        <div id="scheduleList" class="schedule-grid"></div>
-      </div>
-    </section>
-
-    <!-- DEDICATED PLATFORM BRANCHES LIVE TRACKER -->
-    <section id="branches" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow" data-uk="ЖИВІ ОНОВЛЕННЯ ПО ГІЛКАХ GITHUB" data-en="LIVE PER-BRANCH GITHUB TRACKER">ЖИВІ ОНОВЛЕННЯ ПО ГІЛКАХ GITHUB</span>
-          <h2 data-uk="Окремі гілки Apple, Android та Платформи" data-en="Dedicated Apple, Android & Core Platform Branches">Окремі гілки Apple, Android та Платформи</h2>
-        </div>
-
         <div class="grid-3">
           <div class="card">
             <span class="app-tag">branch: apple-app</span>
-            <h3 data-uk="Apple (iPhone / iPad / Mac)" data-en="Apple (iPhone / iPad / Mac)">Apple (iPhone / iPad / Mac)</h3>
+            <h3 style="font-family:var(--font-display);color:var(--color-brand-primary);margin:10px 0 0;">Apple (iOS / iPadOS / macOS)</h3>
             <div id="appleBranchFeed" class="feed-list">Loading...</div>
           </div>
-
           <div class="card">
             <span class="app-tag">branch: android-app</span>
-            <h3 data-uk="Android (Телефони / Планшети)" data-en="Android (Phones / Tablets)">Android (Телефони / Планшети)</h3>
+            <h3 style="font-family:var(--font-display);color:var(--color-brand-primary);margin:10px 0 0;">Android (Phones & Tablets)</h3>
             <div id="androidBranchFeed" class="feed-list">Loading...</div>
           </div>
-
           <div class="card">
-            <span class="app-tag">branch: main</span>
-            <h3 data-uk="Бекенд + Web + GHCR" data-en="Backend + Web + GHCR">Бекенд + Web + GHCR</h3>
+            <span class="app-tag">branch: main · GHCR ARM64</span>
+            <h3 style="font-family:var(--font-display);color:var(--color-brand-primary);margin:10px 0 0;">Backend + Web + Releases</h3>
             <div id="mainBranchFeed" class="feed-list">Loading...</div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- RELEASES -->
-    <section id="releases" class="section">
-      <div class="container">
-        <div class="card">
-          <span class="eyebrow">GitHub Releases</span>
-          <h2 data-uk="Релізи та збірки застосунків (APK / IPA)" data-en="App Releases & Builds (APK / IPA)">Релізи та збірки застосунків (APK / IPA)</h2>
-          <div id="releasesContainer" class="feed-list">Loading...</div>
         </div>
       </div>
     </section>

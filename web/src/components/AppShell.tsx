@@ -31,10 +31,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const navItems = [
     { href: "/", label: t("Сьогодні", "Today"), icon: Home },
-    { href: "/pray", label: t("Молитва", "Pray"), icon: BookOpen },
-    { href: "/live", label: t("Трансляції", "Live"), icon: Radio, liveDot: isLive },
-    { href: "/calendar", label: t("Розклад", "Schedule"), icon: Calendar },
-    { href: "/news", label: t("Парафія", "Parish"), icon: Newspaper },
+    { href: "/pray", label: t("Молитви", "Pray"), icon: BookOpen },
+    { href: "/rosary", label: t("Вервиця", "Rosary"), icon: Heart },
+    { href: "/live", label: t("Наживо", "Live"), icon: Radio, liveDot: isLive },
+    { href: "/calendar", label: t("Календар", "Calendar"), icon: Calendar },
+    { href: "/news", label: t("Новини", "News"), icon: Newspaper },
   ];
 
   return (
@@ -189,7 +190,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Mobile Bottom Tab Bar */}
       <nav
-        className="fixed bottom-0 left-0 right-0 z-30 grid grid-cols-5 border-t border-borderWarm bg-white/95 backdrop-blur md:hidden"
+        className="fixed bottom-0 left-0 right-0 z-30 grid grid-cols-6 border-t border-borderWarm bg-white/95 backdrop-blur md:hidden"
         aria-label="Mobile Navigation"
       >
         {navItems.map((item) => {
