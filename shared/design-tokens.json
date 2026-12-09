@@ -1,0 +1,69 @@
+{
+  "$schema": "https://ugcc-vancouver.parish/design-tokens.schema.json",
+  "meta": {
+    "name": "Holy Protection UGCC Vancouver Design System",
+    "version": "1.0.0",
+    "parish": "Парафія Покрови Пресвятої Богородиці УГКЦ • Ванкувер"
+  },
+  "color": {
+    "brand": {
+      "primary": "#132C52",
+      "primaryDark": "#0B1D38",
+      "primaryLight": "#24477A",
+      "accent": "#C89B3C",
+      "accentLight": "#E3C275",
+      "accentMuted": "#F5ECD4"
+    },
+    "surface": {
+      "background": "#FAF8F4",
+      "card": "#FFFFFF",
+      "elevated": "#F2EDE3",
+      "border": "#E5DEC9",
+      "darkBackground": "#0E1726",
+      "darkCard": "#162238",
+      "darkBorder": "#253654"
+    },
+    "text": {
+      "primary": "#182230",
+      "secondary": "#4E5B6E",
+      "muted": "#7A8699",
+      "onPrimary": "#FFFFFF",
+      "onAccent": "#132C52",
+      "darkPrimary": "#F5F3EE",
+      "darkSecondary": "#B3BFD0"
+    },
+    "semantic": {
+      "live": "#C62828",
+      "success": "#1E7B4E",
+      "warning": "#B7791F",
+      "fastStrict": "#7A2E6E",
+      "fastNoMeat": "#2E6F7A"
+    }
+  },
+  "radius": {
+    "sm": 8,
+    "md": 14,
+    "lg": 20,
+    "pill": 999
+  },
+  "spacing": {
+    "xs": 4,
+    "sm": 8,
+    "md": 16,
+    "lg": 24,
+    "xl": 32
+  },
+  "typography": {
+    "displayFont": "Georgia, 'Noto Serif', serif",
+    "bodyFont": "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+    "scale": {
+      "xs": 12,
+      "sm": 14,
+      "base": 16,
+      "lg": 18,
+      "xl": 22,
+      "2xl": 28,
+      "3xl": 36
+    }
+  }
+}

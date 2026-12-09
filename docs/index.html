@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Покрова УГКЦ • Ванкувер — Екосистема Застосунків | Holy Protection UGCC</title>
+  <meta name="description" content="Парафіяльний портал та екосистема застосунків Парафії Покрови Пресвятої Богородиці УГКЦ у Ванкувері (Web, Admin, Apple SwiftUI, Android Compose, Podman Backend)." />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">☦</span>
+        <div>
+          <div class="brand-title" data-uk="Покрова УГКЦ • Ванкувер" data-en="Holy Protection UGCC • Vancouver">Покрова УГКЦ • Ванкувер</div>
+          <div class="brand-sub" data-uk="Офіційний хаб застосунків, гілок та релізів" data-en="Official Apps, Branches & Releases Hub">Офіційний хаб застосунків, гілок та релізів</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost" href="https://github.com/LEO2008k/UGKC_Parish_Vancouver" target="_blank" rel="noreferrer">GitHub Repo</a>
+        <a class="btn btn-gold" href="http://192.168.4.10" target="_blank" rel="noreferrer" data-uk="Локальний сервер Pi" data-en="Raspberry Pi Live">Локальний сервер Pi</a>
+        <button type="button" id="langToggle" class="btn btn-outline">УКР / ENG</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill" data-uk="4 нативні клієнти + 1 спільний бекенд у Podman" data-en="4 Native Clients + 1 Shared Podman Backend">4 нативні клієнти + 1 спільний бекенд у Podman</span>
+          <h1 data-uk="Парафіяльна екосистема Покрови Пресвятої Богородиці" data-en="Holy Protection UGCC Vancouver Digital Ecosystem">Парафіяльна екосистема Покрови Пресвятої Богородиці</h1>
+          <p class="hero-lead" data-uk="Поєднання парафіяльного функціоналу myParish та духовного аудіо-досвіду Amen: аудіо-молитви УГКЦ, прямі YouTube-трансляції, літургійний календар 2026–2027, новини з PDF-вісником та адмін-панель священнослужителя." data-en="Combining myParish community tools with an Amen-style Byzantine audio prayer library: UGCC audio prayers, YouTube live streams, 2026–2027 liturgical calendar, PDF bulletins, and a Clergy Admin Console.">
+            Поєднання парафіяльного функціоналу myParish та духовного аудіо-досвіду Amen: аудіо-молитви УГКЦ, прямі YouTube-трансляції, літургійний календар 2026–2027, новини з PDF-вісником та адмін-панель священнослужителя.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-gold" href="#apps" data-uk="Переглянути застосунки" data-en="Explore Apps">Переглянути застосунки</a>
+            <a class="btn btn-ghost" href="#branches" data-uk="Гілки iOS / Android" data-en="iOS / Android Branches">Гілки iOS / Android</a>
+            <a class="btn btn-ghost" href="#preview" data-uk="Інтерактивний календар" data-en="Interactive Schedule">Інтерактивний календар</a>
+          </div>
+        </div>
+        <div class="card hero-card">
+          <h2 data-uk="Спільна дизайн-система" data-en="Unified Design System">Спільна дизайн-система</h2>
+          <p class="muted" data-uk="100% однаковий візуальний стиль на Apple, Android і Web завдяки генератору shared/design-tokens.json." data-en="100% consistent visual identity across Apple, Android, and Web generated from shared/design-tokens.json.">
+            100% однаковий візуальний стиль на Apple, Android і Web завдяки генератору shared/design-tokens.json.
+          </p>
+          <div class="swatches">
+            <div class="swatch"><span style="background:#132C52"></span><code>#132C52</code><small>Marian Navy</small></div>
+            <div class="swatch"><span style="background:#C89B3C"></span><code>#C89B3C</code><small>Liturgical Gold</small></div>
+            <div class="swatch"><span style="background:#FAF8F4;border:1px solid #E5DEC9"></span><code>#FAF8F4</code><small>Parchment</small></div>
+          </div>
+          <div class="status-box" id="piStatus">
+            <span class="dot"></span>
+            <span>Podman API: http://192.168.4.10/api/v1/health</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPS CATALOG -->
+    <section id="apps" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-uk="ЕКОСИСТЕМА ПРОЄКТУ" data-en="ECOSYSTEM CATALOG">ЕКОСИСТЕМА ПРОЄКТУ</span>
+          <h2 data-uk="Застосунки та сервіси" data-en="Applications & Services">Застосунки та сервіси</h2>
+        </div>
+
+        <div class="grid-4">
+          <article class="card app-card">
+            <div class="app-tag">Web • Next.js 15</div>
+            <h3 data-uk="Клієнтський вебпортал" data-en="Client Web Portal">Клієнтський вебпортал</h3>
+            <p data-uk="Повний доступ із браузера: екран Сьогодні, аудіо-молитовник з таймером сну й офлайн-кешем, YouTube Live, календар .ics та новини." data-en="Full browser access: Today dashboard, audio prayer library with sleep timer & offline cache, YouTube Live, .ics calendar & news.">
+              Повний доступ із браузера: екран Сьогодні, аудіо-молитовник з таймером сну й офлайн-кешем, YouTube Live, календар .ics та новини.
+            </p>
+            <div class="card-links">
+              <a href="http://192.168.4.10" target="_blank" rel="noreferrer" data-uk="Відкрити на Pi" data-en="Open on Pi">Відкрити на Pi</a>
+              <a href="https://github.com/LEO2008k/UGKC_Parish_Vancouver/tree/main/web" target="_blank" rel="noreferrer" data-uk="Гілка main" data-en="main branch">Гілка main</a>
+            </div>
+          </article>
+
+          <article class="card app-card">
+            <div class="app-tag">Admin • RBAC</div>
+            <h3 data-uk="Адмін-панель священника" data-en="Clergy Admin Console">Адмін-панель священника</h3>
+            <p data-uk="Drag-and-drop завантаження аудіо (.mp3/.m4a), двомовні новини + PDF-вісник, перемикач YouTube «Зараз наживо», розклад та push-сповіщення." data-en="Drag-and-drop audio upload (.mp3/.m4a), bilingual news + PDF bulletins, YouTube 'Live Now' toggle, schedule & push alerts.">
+              Drag-and-drop завантаження аудіо (.mp3/.m4a), двомовні новини + PDF-вісник, перемикач YouTube «Зараз наживо», розклад та push-сповіщення.
+            </p>
+            <div class="card-links">
+              <a href="http://192.168.4.10/admin" target="_blank" rel="noreferrer" data-uk="Увійти (/admin)" data-en="Open /admin">Увійти (/admin)</a>
+              <a href="https://github.com/LEO2008k/UGKC_Parish_Vancouver/blob/main/web/src/app/admin/page.tsx" target="_blank" rel="noreferrer" data-uk="Код" data-en="Source">Код</a>
+            </div>
+          </article>
+
+          <article class="card app-card">
+            <div class="app-tag">Apple • Branch: apple-app</div>
+            <h3 data-uk="iPhone, iPad та Mac" data-en="Apple (iPhone, iPad, Mac)">iPhone, iPad та Mac</h3>
+            <p data-uk="100% нативний Swift + SwiftUI: AVFoundation + MPNowPlayingInfoCenter (Lock Screen / CarPlay), NavigationSplitView для iPad/Mac та офлайн-кеш." data-en="100% native Swift + SwiftUI: AVFoundation + MPNowPlayingInfoCenter (Lock Screen / CarPlay), iPad/Mac NavigationSplitView & offline cache.">
+              100% нативний Swift + SwiftUI: AVFoundation + MPNowPlayingInfoCenter (Lock Screen / CarPlay), NavigationSplitView для iPad/Mac та офлайн-кеш.
+            </p>
+            <div class="card-links">
+              <a href="https://github.com/LEO2008k/UGKC_Parish_Vancouver/tree/apple-app/ios" target="_blank" rel="noreferrer" data-uk="Гілка apple-app" data-en="apple-app branch">Гілка apple-app</a>
+              <a href="https://github.com/LEO2008k/UGKC_Parish_Vancouver/actions/workflows/apple-build.yml" target="_blank" rel="noreferrer" data-uk="Збірки CI" data-en="CI Builds">Збірки CI</a>
+            </div>
+          </article>
+
+          <article class="card app-card">
+            <div class="app-tag">Android • Branch: android-app</div>
+            <h3 data-uk="Android телефони й планшети" data-en="Android Phones & Tablets">Android телефони й планшети</h3>
+            <p data-uk="100% нативний Kotlin + Jetpack Compose (Material 3): Media3 ExoPlayer для фонового аудіо, адаптивний NavigationRail на планшетах та спільна тема." data-en="100% native Kotlin + Jetpack Compose (Material 3): Media3 ExoPlayer background audio, adaptive tablet NavigationRail & shared tokens.">
+              100% нативний Kotlin + Jetpack Compose (Material 3): Media3 ExoPlayer для фонового аудіо, адаптивний NavigationRail на планшетах та спільна тема.
+            </p>
+            <div class="card-links">
+              <a href="https://github.com/LEO2008k/UGKC_Parish_Vancouver/tree/android-app/android" target="_blank" rel="noreferrer" data-uk="Гілка android-app" data-en="android-app branch">Гілка android-app</a>
+              <a href="https://github.com/LEO2008k/UGKC_Parish_Vancouver/actions/workflows/android-build.yml" target="_blank" rel="noreferrer" data-uk="APK збірки" data-en="APK Builds">APK збірки</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="card backend-banner">
+          <div>
+            <div class="app-tag">Backend • Podman + PostgreSQL 16 + FastAPI + Caddy</div>
+            <h3 data-uk="Спільний бекенд на Raspberry Pi (Fedora 44 aarch64)" data-en="Shared Backend on Raspberry Pi (Fedora 44 aarch64)">Спільний бекенд на Raspberry Pi (Fedora 44 aarch64)</h3>
+            <p class="muted" data-uk="Контейнеризований стек у Podman із PostgreSQL 16, HTTP Range стрімінгом аудіо, підтримкою S3 / Cloudflare R2 та автоматичною Swagger-документацією." data-en="Containerized Podman stack with PostgreSQL 16, HTTP Range audio streaming, S3 / Cloudflare R2 toggle, and interactive Swagger docs.">
+              Контейнеризований стек у Podman із PostgreSQL 16, HTTP Range стрімінгом аудіо, підтримкою S3 / Cloudflare R2 та автоматичною Swagger-документацією.
+            </p>
+          </div>
+          <div class="card-links">
+            <a class="btn btn-navy" href="http://192.168.4.10/docs" target="_blank" rel="noreferrer">Swagger UI</a>
+            <a class="btn btn-outline-dark" href="https://github.com/LEO2008k/UGKC_Parish_Vancouver/tree/main/deploy/podman" target="_blank" rel="noreferrer">Podman Compose</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEDICATED PLATFORM BRANCHES LIVE TRACKER -->
+    <section id="branches" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-uk="ЖИВІ ОНОВЛЕННЯ ПО ГІЛКАХ GITHUB" data-en="LIVE PER-BRANCH GITHUB TRACKER">ЖИВІ ОНОВЛЕННЯ ПО ГІЛКАХ GITHUB</span>
+          <h2 data-uk="Окремі гілки для Apple, Android та Бекенду/Вебу" data-en="Dedicated Branches for Apple, Android & Core Backend/Web">Окремі гілки для Apple, Android та Бекенду/Вебу</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="app-tag">branch: apple-app</span>
+            <h3 data-uk="Apple (iPhone / iPad / Mac)" data-en="Apple (iPhone / iPad / Mac)">Apple (iPhone / iPad / Mac)</h3>
+            <p class="muted" data-uk="Останні оновлення SwiftUI застосунку:" data-en="Latest SwiftUI app updates:">Останні оновлення SwiftUI застосунку:</p>
+            <div id="appleBranchFeed" class="feed-list">Loading...</div>
+          </div>
+
+          <div class="card">
+            <span class="app-tag">branch: android-app</span>
+            <h3 data-uk="Android (Телефони / Планшети)" data-en="Android (Phones / Tablets)">Android (Телефони / Планшети)</h3>
+            <p class="muted" data-uk="Останні оновлення Kotlin/Compose застосунку:" data-en="Latest Kotlin/Compose app updates:">Останні оновлення Kotlin/Compose застосунку:</p>
+            <div id="androidBranchFeed" class="feed-list">Loading...</div>
+          </div>
+
+          <div class="card">
+            <span class="app-tag">branch: main</span>
+            <h3 data-uk="Бекенд (Podman) + Web + Адмінка" data-en="Backend (Podman) + Web + Admin">Бекенд (Podman) + Web + Адмінка</h3>
+            <p class="muted" data-uk="Останні оновлення платформи та API:" data-en="Latest platform & API updates:">Останні оновлення платформи та API:</p>
+            <div id="mainBranchFeed" class="feed-list">Loading...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SCHEDULE PREVIEW -->
+    <section id="preview" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-uk="РОЗКЛАД 2026–2027" data-en="2026–2027 SCHEDULE">РОЗКЛАД 2026–2027</span>
+          <h2 data-uk="Різдвяно-Богоявленські богослужіння (Ванкувер)" data-en="Nativity & Theophany Liturgical Schedule (Vancouver)">Різдвяно-Богоявленські богослужіння (Ванкувер)</h2>
+        </div>
+        <div id="scheduleList" class="schedule-grid"></div>
+      </div>
+    </section>
+
+    <!-- DYNAMIC GITHUB RELEASES -->
+    <section id="releases" class="section section-alt">
+      <div class="container">
+        <div class="card">
+          <span class="eyebrow">GitHub Releases</span>
+          <h2 data-uk="Релізи та файли для завантаження (APK / IPA)" data-en="Releases & App Downloads (APK / IPA)">Релізи та файли для завантаження (APK / IPA)</h2>
+          <p class="muted" data-uk="Усі нові релізи з тегами v* автоматично з’являються тут із прямими посиланнями на файли збірки." data-en="All tagged v* releases appear here automatically with direct download links to build artifacts.">
+            Усі нові релізи з тегами v* автоматично з’являються тут із прямими посиланнями на файли збірки.
+          </p>
+          <div id="releasesContainer" class="feed-list">Loading...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p data-uk="Парафія Покрови Пресвятої Богородиці УГКЦ • 550 W 14th Ave, Vancouver, BC" data-en="Holy Protection of the Mother of God UGCC • 550 W 14th Ave, Vancouver, BC">
+        Парафія Покрови Пресвятої Богородиці УГКЦ • 550 W 14th Ave, Vancouver, BC
+      </p>
+      <a href="https://github.com/LEO2008k/UGKC_Parish_Vancouver" target="_blank" rel="noreferrer">github.com/LEO2008k/UGKC_Parish_Vancouver</a>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

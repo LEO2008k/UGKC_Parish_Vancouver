@@ -1,0 +1,20 @@
+name: UGCCVancouver
+options:
+  bundleIdPrefix: ca.ugcc.vancouver
+  deploymentTarget:
+    iOS: "17.0"
+    macOS: "14.0"
+targets:
+  UGCCVancouver:
+    type: application
+    platform: iOS
+    sources:
+      - path: UGCCVancouver
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ca.ugcc.vancouver.parish
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: YES
+        INFOPLIST_KEY_CFBundleDisplayName: "Покрова УГКЦ"
+        INFOPLIST_KEY_UIBackgroundModes: "audio"
+        INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsArbitraryLoads: YES

@@ -1,0 +1,10 @@
+:80 {
+	encode gzip
+
+	@backend {
+		path /api/* /media/* /docs /docs/* /redoc /openapi.json
+	}
+	reverse_proxy @backend backend:8000
+
+	reverse_proxy web:3000
+}

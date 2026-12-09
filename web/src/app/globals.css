@@ -1,0 +1,22 @@
+@import "../styles/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  background-color: var(--color-surface-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif-title {
+  font-family: var(--font-display);
+}
+
+dialog::backdrop {
+  background: rgba(11, 29, 56, 0.65);
+  backdrop-filter: blur(6px);
+}

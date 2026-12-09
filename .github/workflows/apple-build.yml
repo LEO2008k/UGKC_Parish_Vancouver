@@ -1,0 +1,19 @@
+name: Build Apple App (SwiftUI — iPhone, iPad, Mac)
+
+on:
+  push:
+    branches: ["apple-app", "main"]
+    paths:
+      - "ios/**"
+      - "shared/**"
+      - ".github/workflows/apple-build.yml"
+  workflow_dispatch:
+
+jobs:
+  build-apple:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build UGCCVancouver SwiftUI Core Package
+        working-directory: ios
+        run: swift build

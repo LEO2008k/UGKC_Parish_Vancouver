@@ -1,0 +1,35 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python / Backend
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.db
+*.sqlite3
+
+# Node / Web
+node_modules/
+web/.next/
+web/out/
+*.tsbuildinfo
+
+# Native builds
+ios/.build/
+ios/*.xcodeproj/xcuserdata/
+android/.gradle/
+android/local.properties
+android/app/build/
+android/build/
+
+# Secrets & runtime data
+.env
+deploy/podman/.env
+backend/media_data/
+*.pem
+*.key

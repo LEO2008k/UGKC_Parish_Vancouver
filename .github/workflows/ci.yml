@@ -1,0 +1,24 @@
+name: CI — Tokens, Backend & Contracts
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  backend-and-tokens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify Design Tokens generator
+        run: python3 shared/generate_tokens.py
+      - name: Install backend dependencies
+        run: pip install -r backend/requirements.txt
+      - name: Run FastAPI test suite
+        working-directory: backend
+        env:
+          PYTHONPATH: .
+        run: pytest -q

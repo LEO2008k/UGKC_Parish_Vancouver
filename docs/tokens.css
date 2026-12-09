@@ -1,0 +1,39 @@
+/* Auto-generated from shared/design-tokens.json — DO NOT EDIT MANUALLY */
+:root {
+  --color-brand-primary: #132C52;
+  --color-brand-primary-dark: #0B1D38;
+  --color-brand-primary-light: #24477A;
+  --color-brand-accent: #C89B3C;
+  --color-brand-accent-light: #E3C275;
+  --color-brand-accent-muted: #F5ECD4;
+  --color-surface-background: #FAF8F4;
+  --color-surface-card: #FFFFFF;
+  --color-surface-elevated: #F2EDE3;
+  --color-surface-border: #E5DEC9;
+  --color-surface-dark-background: #0E1726;
+  --color-surface-dark-card: #162238;
+  --color-surface-dark-border: #253654;
+  --color-text-primary: #182230;
+  --color-text-secondary: #4E5B6E;
+  --color-text-muted: #7A8699;
+  --color-text-on-primary: #FFFFFF;
+  --color-text-on-accent: #132C52;
+  --color-text-dark-primary: #F5F3EE;
+  --color-text-dark-secondary: #B3BFD0;
+  --color-semantic-live: #C62828;
+  --color-semantic-success: #1E7B4E;
+  --color-semantic-warning: #B7791F;
+  --color-semantic-fast-strict: #7A2E6E;
+  --color-semantic-fast-no-meat: #2E6F7A;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --font-display: Georgia, 'Noto Serif', serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}

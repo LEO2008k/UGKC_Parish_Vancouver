@@ -1,0 +1,484 @@
+openapi: 3.1.0
+info:
+  title: Holy Protection UGCC Vancouver Parish API
+  version: 1.0.0
+  description: |
+    Unified REST API for the Holy Protection of the Mother of God Ukrainian Greek Catholic Parish (Vancouver, BC) ecosystem:
+    - Client Web App (Next.js)
+    - Clergy Admin Panel (/admin)
+    - Native Apple App (SwiftUI: iPhone, iPad, Mac)
+    - Native Android App (Kotlin & Jetpack Compose: Phones & Tablets)
+servers:
+  - url: http://192.168.4.10
+    description: Raspberry Pi Podman Production/LAN Host
+  - url: http://localhost:8000
+    description: Local Development Backend
+paths:
+  /api/v1/health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+  /api/v1/auth/login:
+    post:
+      summary: Authenticate clergy/admin user and issue JWT
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: JWT Access Token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TokenResponse"
+  /api/v1/auth/me:
+    get:
+      summary: Get current authenticated clergy/admin profile
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Current user profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserPublic"
+  /api/v1/audio:
+    get:
+      summary: List audio prayers, rosaries, akathists, and sermons
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+            enum: [morning, evening, rosary, akathist, confession, sermon, daily_reflection]
+      responses:
+        "200":
+          description: List of audio items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AudioPrayer"
+    post:
+      summary: Upload or create an audio prayer item (Clergy/Admin)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [category, title_uk, title_en]
+              properties:
+                category: { type: string }
+                title_uk: { type: string }
+                title_en: { type: string }
+                text_uk: { type: string }
+                text_en: { type: string }
+                duration_sec: { type: integer }
+                speaker_uk: { type: string }
+                speaker_en: { type: string }
+                audio_file_uk: { type: string, format: binary }
+                audio_file_en: { type: string, format: binary }
+                send_notification: { type: boolean }
+      responses:
+        "201":
+          description: Created audio item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AudioPrayer"
+  /api/v1/audio/{audio_id}:
+    delete:
+      summary: Delete an audio prayer item (Clergy/Admin)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: audio_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "204":
+          description: Deleted
+  /api/v1/daily-readings:
+    get:
+      summary: List daily liturgical readings
+      parameters:
+        - name: reading_date
+          in: query
+          schema: { type: string, format: date }
+      responses:
+        "200":
+          description: List of daily readings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DailyReading"
+    post:
+      summary: Create or upsert a daily reading (Clergy/Admin)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DailyReadingCreate"
+      responses:
+        "201":
+          description: Saved daily reading
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DailyReading"
+  /api/v1/daily-readings/today:
+    get:
+      summary: Get today's liturgical reading (or closest upcoming)
+      responses:
+        "200":
+          description: Today's reading
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DailyReading"
+  /api/v1/events:
+    get:
+      summary: List parish liturgical schedule and events
+      parameters:
+        - name: category
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: List of parish events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ParishEvent"
+    post:
+      summary: Create a parish schedule event (Clergy/Admin)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ParishEventCreate"
+      responses:
+        "201":
+          description: Created event
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ParishEvent"
+  /api/v1/events/{event_id}/ics:
+    get:
+      summary: Export a parish event as an iCalendar (.ics) file
+      parameters:
+        - name: event_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: iCalendar file
+          content:
+            text/calendar:
+              schema: { type: string }
+  /api/v1/news:
+    get:
+      summary: List parish news & bulletins
+      responses:
+        "200":
+          description: List of news posts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NewsPost"
+    post:
+      summary: Publish a bilingual news post with optional PDF bulletin (Clergy/Admin)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [title_uk, title_en, body_uk, body_en]
+              properties:
+                title_uk: { type: string }
+                title_en: { type: string }
+                body_uk: { type: string }
+                body_en: { type: string }
+                category: { type: string }
+                pinned: { type: boolean }
+                pdf_file: { type: string, format: binary }
+                send_notification: { type: boolean }
+      responses:
+        "201":
+          description: Created news post
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NewsPost"
+  /api/v1/livestream:
+    get:
+      summary: Get current YouTube livestream status and archived liturgies
+      responses:
+        "200":
+          description: Livestream configuration and archive
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LivestreamState"
+    put:
+      summary: Update livestream URL and Live Now toggle (Clergy/Admin)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LivestreamUpdate"
+      responses:
+        "200":
+          description: Updated livestream state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LivestreamState"
+  /api/v1/livestream/archive:
+    post:
+      summary: Add an archived YouTube liturgy/sermon video (Clergy/Admin)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LivestreamArchiveCreate"
+      responses:
+        "201":
+          description: Created archive entry
+  /api/v1/parish:
+    get:
+      summary: Get parish contact details, address, clergy, and sacraments info
+      responses:
+        "200":
+          description: Parish metadata
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ParishInfo"
+  /api/v1/devices:
+    post:
+      summary: Register mobile device push token (APNs / FCM)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DeviceRegistration"
+      responses:
+        "201":
+          description: Registered
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    BilingualText:
+      type: object
+      required: [uk, en]
+      properties:
+        uk: { type: string }
+        en: { type: string }
+    LoginRequest:
+      type: object
+      required: [password]
+      properties:
+        login: { type: string, description: "Username or email" }
+        username: { type: string }
+        email: { type: string, format: email }
+        password: { type: string }
+    UserPublic:
+      type: object
+      required: [id, username, email, full_name, role]
+      properties:
+        id: { type: string }
+        username: { type: string }
+        email: { type: string }
+        full_name: { type: string }
+        role: { type: string, enum: [admin, priest, member] }
+    TokenResponse:
+      type: object
+      required: [access_token, token_type, user]
+      properties:
+        access_token: { type: string }
+        token_type: { type: string }
+        user: { $ref: "#/components/schemas/UserPublic" }
+    AudioPrayer:
+      type: object
+      required: [id, category, duration_sec, title, audio_url, text, updated_at]
+      properties:
+        id: { type: string }
+        category: { type: string }
+        duration_sec: { type: integer }
+        title: { $ref: "#/components/schemas/BilingualText" }
+        speaker: { $ref: "#/components/schemas/BilingualText" }
+        audio_url:
+          type: object
+          properties:
+            uk: { type: ["string", "null"] }
+            en: { type: ["string", "null"] }
+        text: { $ref: "#/components/schemas/BilingualText" }
+        updated_at: { type: string, format: date-time }
+    DailyReading:
+      type: object
+      required: [id, reading_date, feast, fast_level, epistle_ref, gospel_ref]
+      properties:
+        id: { type: string }
+        reading_date: { type: string, format: date }
+        feast: { $ref: "#/components/schemas/BilingualText" }
+        fast_level: { type: string, enum: [none, no_meat, strict] }
+        epistle_ref: { $ref: "#/components/schemas/BilingualText" }
+        gospel_ref: { $ref: "#/components/schemas/BilingualText" }
+        reflection: { $ref: "#/components/schemas/BilingualText" }
+        audio_reflection_url: { type: ["string", "null"] }
+    DailyReadingCreate:
+      type: object
+      required: [reading_date, feast_uk, feast_en, epistle_uk, epistle_en, gospel_uk, gospel_en]
+      properties:
+        reading_date: { type: string, format: date }
+        feast_uk: { type: string }
+        feast_en: { type: string }
+        fast_level: { type: string, default: none }
+        epistle_uk: { type: string }
+        epistle_en: { type: string }
+        gospel_uk: { type: string }
+        gospel_en: { type: string }
+        reflection_uk: { type: string }
+        reflection_en: { type: string }
+        audio_reflection_url: { type: ["string", "null"] }
+    ParishEvent:
+      type: object
+      required: [id, title, start_time, category, location]
+      properties:
+        id: { type: string }
+        title: { $ref: "#/components/schemas/BilingualText" }
+        description: { $ref: "#/components/schemas/BilingualText" }
+        start_time: { type: string, format: date-time }
+        end_time: { type: ["string", "null"], format: date-time }
+        category: { type: string }
+        liturgical_language: { type: string }
+        location: { type: string }
+        is_feast: { type: boolean }
+    ParishEventCreate:
+      type: object
+      required: [title_uk, title_en, start_time]
+      properties:
+        title_uk: { type: string }
+        title_en: { type: string }
+        description_uk: { type: string }
+        description_en: { type: string }
+        start_time: { type: string, format: date-time }
+        end_time: { type: ["string", "null"], format: date-time }
+        category: { type: string, default: liturgy }
+        liturgical_language: { type: string, default: "UKR / ENG" }
+        location: { type: string, default: "Holy Protection UGCC, 550 W 14th Ave, Vancouver, BC" }
+        is_feast: { type: boolean, default: false }
+    NewsPost:
+      type: object
+      required: [id, title, body, category, pinned, created_at]
+      properties:
+        id: { type: string }
+        title: { $ref: "#/components/schemas/BilingualText" }
+        body: { $ref: "#/components/schemas/BilingualText" }
+        category: { type: string }
+        pinned: { type: boolean }
+        pdf_url: { type: ["string", "null"] }
+        author_name: { type: string }
+        created_at: { type: string, format: date-time }
+    LivestreamState:
+      type: object
+      required: [is_live, youtube_url, title, channel_url, updated_at, archive]
+      properties:
+        is_live: { type: boolean }
+        youtube_url: { type: string }
+        youtube_embed_id: { type: ["string", "null"] }
+        channel_url: { type: string }
+        title: { $ref: "#/components/schemas/BilingualText" }
+        updated_at: { type: string, format: date-time }
+        archive:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string }
+              title: { $ref: "#/components/schemas/BilingualText" }
+              youtube_url: { type: string }
+              youtube_embed_id: { type: ["string", "null"] }
+              recorded_at: { type: string, format: date-time }
+    LivestreamUpdate:
+      type: object
+      properties:
+        is_live: { type: boolean }
+        youtube_url: { type: string }
+        channel_url: { type: string }
+        title_uk: { type: string }
+        title_en: { type: string }
+        send_notification: { type: boolean }
+    LivestreamArchiveCreate:
+      type: object
+      required: [title_uk, title_en, youtube_url]
+      properties:
+        title_uk: { type: string }
+        title_en: { type: string }
+        youtube_url: { type: string }
+        recorded_at: { type: string, format: date-time }
+    ParishInfo:
+      type: object
+      properties:
+        name: { $ref: "#/components/schemas/BilingualText" }
+        eparchy: { $ref: "#/components/schemas/BilingualText" }
+        address: { type: string }
+        phone: { type: string }
+        email: { type: string }
+        website: { type: string }
+        office_hours: { $ref: "#/components/schemas/BilingualText" }
+        donation_url: { type: string }
+        sacraments:
+          type: array
+          items:
+            type: object
+            properties:
+              title: { $ref: "#/components/schemas/BilingualText" }
+              details: { $ref: "#/components/schemas/BilingualText" }
+    DeviceRegistration:
+      type: object
+      required: [platform, token, language]
+      properties:
+        platform: { type: string, enum: [ios, android, web] }
+        token: { type: string }
+        language: { type: string, enum: [uk, en] }
